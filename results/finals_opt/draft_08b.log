@@ -1,0 +1,11 @@
+Running as unit: run-u85.service; invocation ID: f9552e6a727a4f298551cf8821a284c1
+[draft-08b-m4] code_edit: decode=1.704 t/s (wall=1.691), draft=99/101 (0.9802), ttft=38.5192s, n=128
+[draft-08b-m4] doc_extract: decode=1.358 t/s (wall=1.348), draft=89/96 (0.9271), ttft=52.1755s, n=128
+[draft-08b-m4] open_qa: decode=1.188 t/s (wall=1.179), draft=49/53 (0.9245), ttft=10.2447s, n=128
+[draft-08b-m4] peak_bytes=3198353408
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 6min 51.486s
+CPU time consumed: 24min 59.507s
+Memory peak: 276.0K
+Memory swap peak: 0B

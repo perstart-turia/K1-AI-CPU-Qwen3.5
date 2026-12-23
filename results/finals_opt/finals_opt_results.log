@@ -1,0 +1,65 @@
+=== [STEP 1] 4B Q4_0 N-gram Speculative Decoding Gate ===
+--- Running arm: none (2026-12-23 19:34:52) ---
+Running as unit: run-u81.service; invocation ID: d649644f70914f708cb996995d708e09
+[none] code_edit: decode=1.624 t/s (wall=1.611), draft=0/0 (None), ttft=26.4876s, n=128
+[none] doc_extract: decode=1.623 t/s (wall=1.611), draft=0/0 (None), ttft=36.2859s, n=128
+[none] open_qa: decode=1.638 t/s (wall=1.625), draft=0/0 (None), ttft=7.1053s, n=128
+[none] peak_bytes=2589794304
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5min 34.193s
+CPU time consumed: 20min 34.160s
+Memory peak: 276.0K
+Memory swap peak: 0B
+--- Running arm: ngram-simple (2026-12-23 19:40:26) ---
+Running as unit: run-u82.service; invocation ID: 5c92a7b51a944554a7f0c3de35f394db
+[ngram-simple] code_edit: decode=1.844 t/s (wall=1.830), draft=72/121 (0.595), ttft=26.5985s, n=128
+[ngram-simple] doc_extract: decode=1.382 t/s (wall=1.371), draft=9/64 (0.1406), ttft=36.515s, n=128
+[ngram-simple] open_qa: decode=1.626 t/s (wall=1.614), draft=10/16 (0.625), ttft=7.0738s, n=128
+[ngram-simple] peak_bytes=2681163776
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5min 39.338s
+CPU time consumed: 20min 49.673s
+Memory peak: 276.0K
+Memory swap peak: 0B
+--- Running arm: ngram-map-k4v (2026-12-23 19:46:05) ---
+Running as unit: run-u83.service; invocation ID: 6583aa73229f4855923c228cb90af68a
+[ngram-map-k4v] code_edit: decode=1.602 t/s (wall=1.590), draft=58/96 (0.6042), ttft=26.952s, n=128
+[ngram-map-k4v] doc_extract: decode=1.603 t/s (wall=1.590), draft=0/0 (None), ttft=36.9935s, n=128
+[ngram-map-k4v] open_qa: decode=1.617 t/s (wall=1.604), draft=0/0 (None), ttft=7.2942s, n=128
+[ngram-map-k4v] peak_bytes=2712477696
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5min 36.619s
+CPU time consumed: 20min 45.299s
+Memory peak: 276.0K
+Memory swap peak: 0B
+=== [STEP 1 SUMMARY] ===
+Task           |  none t/s | simple t/s |  Δsimple |  eq |   k4v t/s |     Δk4v |  eq
+--------------------------------------------------------------------------------------
+code_edit      |     1.624 |      1.844 |   +13.6% |   Y |     1.602 |    -1.3% |   Y
+doc_extract    |     1.623 |      1.382 |   -14.8% |   Y |     1.603 |    -1.3% |   Y
+open_qa        |     1.638 |      1.626 |    -0.7% |   N |     1.617 |    -1.3% |   Y
+=== [STEP 2a] 4B Q4_0 Multi-Slot (-np 2) Prefix-Affinity Mixed Sequences ===
+Running as unit: run-u84.service; invocation ID: 4cd6f513d3cf49f68beb10f9a9b9e6ea
+[harbor-first] open          slot=0 cache_n=  0 prompt_n=931 ttft=111.36s ok=True
+[harbor-first] follow_up     slot=0 cache_n=799 prompt_n=130 ttft= 16.91s ok=True
+[harbor-first] status_update slot=0 cache_n=799 prompt_n=132 ttft= 16.92s ok=True
+[harbor-first] switch_manual slot=1 cache_n=  0 prompt_n=930 ttft=110.87s ok=True
+[harbor-first] return        slot=0 cache_n=927 prompt_n=  4 ttft=  1.10s ok=True
+SUMMARY: {"summary": "harbor-first", "correct": "5/5", "np2_total_ttft_s": 257.16, "vs_frozen_off_s": 521.59, "reduction_vs_off_pct": 50.7, "vs_frozen_np1_s": 346.67, "reduction_vs_np1_pct": 25.82}
+[summit-first] open          slot=0 cache_n=  0 prompt_n=930 ttft=110.96s ok=True
+[summit-first] follow_up     slot=0 cache_n=798 prompt_n=130 ttft= 16.92s ok=True
+[summit-first] status_update slot=0 cache_n=798 prompt_n=132 ttft= 16.85s ok=True
+[summit-first] switch_manual slot=1 cache_n=  0 prompt_n=931 ttft=111.12s ok=True
+[summit-first] return        slot=0 cache_n=926 prompt_n=  4 ttft=  1.09s ok=True
+SUMMARY: {"summary": "summit-first", "correct": "5/5", "np2_total_ttft_s": 256.94, "vs_frozen_off_s": 520.96, "reduction_vs_off_pct": 50.68, "vs_frozen_np1_s": 347.15, "reduction_vs_np1_pct": 25.99}
+[np2] peak_bytes=3016974336
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 9min 21.408s
+CPU time consumed: 35min 16.689s
+Memory peak: 320.0K
+Memory swap peak: 0B
+=== ALL PHASE 1 GATES FINISHED (2026-12-23 20:01:04) ===

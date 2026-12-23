@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpacemiT K1 · Qwen3.5 边缘推理优化控制台</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --good: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    .badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    main { max-width: 1260px; margin: 20px auto; padding: 0 20px 40px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 26px; font-weight: 700; margin-top: 4px; color: var(--accent); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    textarea, input, select {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    pre {
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 13px;
+      min-height: 110px;
+      margin: 8px 0 0;
+    }
+    .bar-wrap {
+      height: 10px;
+      background: #0b1220;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .bar-fill { height: 100%; background: var(--good); width: 0%; transition: width 0.3s; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    .tag-hit { color: var(--good); font-weight: 700; }
+    .tag-cold { color: var(--warn); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SpacemiT K1 · Qwen3.5 端侧推理调度网关</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="badge">RVV 1.0 + IME1 · Q4_0 · ub=128</span>
+      <span class="badge">Multi-Slot Radix 亲和路由</span>
+      <span class="badge">N-gram 零内存投机解码</span>
+      <span class="badge">7 GiB cgroup 硬限</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">最近一次首字延迟 (TTFT)</div>
+        <div class="kpi-value" id="kpi-ttft">--</div>
+        <div class="kpi-sub" id="kpi-route">等待请求</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">最近一次解码速度 (Decode)</div>
+        <div class="kpi-value" id="kpi-tps">--</div>
+        <div class="kpi-sub" id="kpi-draft">草稿命中: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">多槽前缀缓存命中率</div>
+        <div class="kpi-value" id="kpi-hit">--</div>
+        <div class="kpi-sub" id="kpi-saved">累计跳过 Prefill: 0 tok</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">当前内存占用 (红线 7,168 MiB)</div>
+        <div class="kpi-value" id="kpi-mem">--</div>
+        <div class="bar-wrap"><div class="bar-fill" id="mem-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="margin:0 0 8px">发送结构化边缘请求（自动前置重排 + 多槽路由）</h3>
+        <div class="row" style="margin-top:0">
+          <button class="secondary" onclick="loadPreset('harbor')">加载 Harbor 手册</button>
+          <button class="secondary" onclick="loadPreset('summit')">切换 Summit 手册</button>
+          <button class="secondary" onclick="loadPreset('code')">加载代码改写（测 N-gram）</button>
+        </div>
+        <label>固定手册 / 静态背景（Static Document）</label>
+        <textarea id="doc"></textarea>
+        <label>可变状态字段（Mutable State，自动置于静态手册之后）</label>
+        <input id="state" value="Current intake filter replacement ticket: FILTER28." />
+        <label>当前问题（Question）</label>
+        <input id="question" value="Which ticket should be used for the current intake filter replacement?" />
+        <div class="row">
+          <label style="margin:0;display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="opt-cache" checked style="width:auto" /> 开启前缀复用
+          </label>
+          <label style="margin:0;display:flex;align-items:center;gap:6px">
+            <input type="checkbox" id="opt-comp" style="width:auto" /> 冷文档轻量压缩
+          </label>
+          <input id="max-tok" type="number" value="64" style="width:84px" title="max_tokens" />
+          <button id="btn-send" onclick="sendReq()">发送推理</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px">推理输出与实时遥测</h3>
+        <div id="status-line" style="font-size:12px;color:var(--muted)">就绪</div>
+        <pre id="output">点击“发送推理”查看实时响应与遥测对比...</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px">多槽缓存状态与请求历史</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>路由决策</th>
+            <th>Slot</th>
+            <th>复用 token</th>
+            <th>重算 token</th>
+            <th>TTFT (s)</th>
+            <th>Decode (t/s)</th>
+            <th>N-gram 命中</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const HARBOR = "Operations manual for the Harbor fictional service station.\n" +
+      Array.from({length: 24}, (_, i) => i === 11
+        ? "Section 12. After the fan test, record inspection ticket FAN28."
+        : `Section ${String(i+1).padStart(2,'0')}. Inspect enclosure seals under steady lighting and clean vents with dry brush.`
+      ).join("\n");
+    const SUMMIT = "Operations manual for the Summit fictional service station.\n" +
+      Array.from({length: 24}, (_, i) => i === 11
+        ? "Section 12. After the fan test, record inspection ticket FAN49."
+        : `Section ${String(i+1).padStart(2,'0')}. Verify grounding strap, check green LED flash, and log ambient temperature.`
+      ).join("\n");
+    const CODE_DOC = `def process_sensor_readings(records):\n    total_voltage = 0.0\n    total_current = 0.0\n    valid_count = 0\n    for item in records:\n        if item["status"] == "OK":\n            total_voltage += item["voltage"]\n            total_current += item["current"]\n            valid_count += 1\n    return total_voltage / valid_count, total_current / valid_count`;
+
+    function loadPreset(kind) {
+      if (kind === "harbor") {
+        document.getElementById("doc").value = HARBOR;
+        document.getElementById("state").value = "Current intake filter replacement ticket: FILTER28.";
+        document.getElementById("question").value = "Which ticket should be used for the current intake filter replacement?";
+        document.getElementById("max-tok").value = 32;
+      } else if (kind === "summit") {
+        document.getElementById("doc").value = SUMMIT;
+        document.getElementById("state").value = "Current intake filter replacement ticket: FILTER52.";
+        document.getElementById("question").value = "Which inspection ticket is recorded after the fan test?";
+        document.getElementById("max-tok").value = 32;
+      } else {
+        document.getElementById("doc").value = CODE_DOC;
+        document.getElementById("state").value = "";
+        document.getElementById("question").value = "Rewrite the function adding a valid_count == 0 guard returning (0.0, 0.0) while keeping all variable names identical.";
+        document.getElementById("max-tok").value = 128;
+      }
+    }
+    loadPreset("harbor");
+
+    async function refreshStats() {
+      try {
+        const res = await fetch("/k1/stats");
+        const st = await res.json();
+        const r = st.router || {};
+        document.getElementById("kpi-hit").textContent = `${((r.hit_rate || 0) * 100).toFixed(1)}%`;
+        document.getElementById("kpi-saved").textContent = `累计跳过 Prefill: ${r.estimated_saved_tokens || 0} tok`;
+        if (st.memory_mb != null) {
+          document.getElementById("kpi-mem").textContent = `${st.memory_mb} MiB`;
+          const pct = Math.min(100, (st.memory_mb / 7168) * 100);
+          document.getElementById("mem-bar").style.width = `${pct.toFixed(1)}%`;
+        }
+        const rows = (st.recent_requests || []).slice().reverse();
+        document.getElementById("history-body").innerHTML = rows.map((x, idx) => `
+          <tr>
+            <td>${rows.length - idx}</td>
+            <td class="${x.route_decision === 'prefix_hit' ? 'tag-hit' : 'tag-cold'}">${x.route_decision}</td>
+            <td>slot ${x.slot_id}</td>
+            <td>${x.cache_n}</td>
+            <td>${x.prompt_n}</td>
+            <td>${x.ttft_s.toFixed(2)}</td>
+            <td>${x.decode_tps.toFixed(2)}</td>
+            <td>${x.draft_n ? `${x.draft_n_accepted}/${x.draft_n}` : '-'}</td>
+          </tr>`).join("");
+      } catch (e) {}
+    }
+
+    async function sendReq() {
+      const btn = document.getElementById("btn-send");
+      btn.disabled = true;
+      document.getElementById("status-line").textContent = "推理中，请稍候...";
+      try {
+        const payload = {
+          system_instruction: "Answer concisely and accurately.",
+          static_document: document.getElementById("doc").value,
+          mutable_state: document.getElementById("state").value,
+          question: document.getElementById("question").value,
+          max_tokens: parseInt(document.getElementById("max-tok").value || "64", 10),
+          temperature: 0,
+          k1_options: {
+            cache_prompt: document.getElementById("opt-cache").checked,
+            compress_cold: document.getElementById("opt-comp").checked
+          }
+        };
+        const res = await fetch("/v1/chat/completions", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Request failed");
+        const t = data.k1_telemetry || {};
+        document.getElementById("output").textContent = data.choices[0].message.content;
+        document.getElementById("kpi-ttft").textContent = `${t.ttft_s.toFixed(2)} s`;
+        document.getElementById("kpi-route").textContent = `slot ${t.slot_id} · ${t.route_decision} (复用 ${t.cache_n} / 重算 ${t.prompt_n})`;
+        document.getElementById("kpi-tps").textContent = `${t.decode_tps.toFixed(2)} t/s`;
+        document.getElementById("kpi-draft").textContent = t.draft_n ? `草稿命中: ${t.draft_n_accepted}/${t.draft_n}` : "草稿命中: 未触发";
+        document.getElementById("status-line").textContent = `完成 · 总耗时 ${t.total_s.toFixed(2)}s · finish=${t.finish_reason}`;
+        await refreshStats();
+      } catch (err) {
+        document.getElementById("output").textContent = "错误: " + err.message;
+        document.getElementById("status-line").textContent = "请求失败";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+    refreshStats();
+  </script>
+</body>
+</html>

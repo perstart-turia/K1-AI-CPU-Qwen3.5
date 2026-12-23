@@ -20,7 +20,8 @@ __pycache__/
 /logs/
 *.tmp
 
-# Secrets & SSH keys
+# Secrets & SSH keys & local board connection config
+.local_board/
 *.pem
 *.key
 *_rsa

@@ -1,0 +1,53 @@
+=== CHECK CORPUS SHA256 ===
+bad2d8d0a133bd58387c9682d81bfc0fd330d43370fe9a6ad24013df68d4416b  /home/bianbu/k1-finals/finals_opt_results/ppl_corpus.txt
+=== PPL: ours-2B-embQ4-gdnQ8.gguf ===
+Running as unit: run-u98.service; invocation ID: 105a137e8e0a4a579d959c59ab5cfab9
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.021.392 I common_init_result: fitting params to device memory ...
+0.00.021.415 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.359.455 I common_params_fit_impl: projected to use 502 MiB of host memory vs. 15887 MiB of total host memory
+0.13.337.058 W llama_context: n_ctx_seq (512) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.13.498.777 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.13.831.257 I 
+0.13.831.633 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.13.831.744 I perplexity: tokenizing the input ..
+0.13.854.513 I perplexity: tokenization took 22.746 ms
+0.13.854.924 I perplexity: calculating perplexity over 3 chunks, n_ctx=512, batch_size=2048, n_seq=4
+1.29.957.645 I perplexity: 76.10 seconds per pass - ETA 0.95 minutes
+[1]11.2616,[2]18.2530,[3]15.7373,
+1.33.533.362 I Final estimate: PPL = 15.7373 +/- 1.68785
+
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 1min 34.928s
+CPU time consumed: 5min 26.894s
+Memory peak: 296.0K
+Memory swap peak: 0B
+=== PPL: ours-4B-embQ4-gdnQ8.gguf ===
+Running as unit: run-u99.service; invocation ID: c04f4442af2d4fd6b9ad882b4d6d195e
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.100 I common_init_result: fitting params to device memory ...
+0.00.016.130 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.597.436 I common_params_fit_impl: projected to use 737 MiB of host memory vs. 15887 MiB of total host memory
+0.25.258.242 W llama_context: n_ctx_seq (512) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.25.620.399 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.26.367.850 I 
+0.26.368.228 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.26.368.298 I perplexity: tokenizing the input ..
+0.26.393.320 I perplexity: tokenization took 24.998 ms
+0.26.393.802 I perplexity: calculating perplexity over 3 chunks, n_ctx=512, batch_size=2048, n_seq=4
+3.28.129.777 I perplexity: 181.74 seconds per pass - ETA 2.27 minutes
+[1]11.2389,[2]15.3577,[3]12.8568,
+3.31.688.987 I Final estimate: PPL = 12.8568 +/- 1.36617
+
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 3min 33.333s
+CPU time consumed: 12min 36.715s
+Memory peak: 276.0K
+Memory swap peak: 0B
+=== PPL DONE ===

@@ -1,0 +1,25 @@
+=== [1] 2B embQ4-gdnQ8 on v0.2.7 SPACEMIT0 (-dev SPACEMIT0 -ngl 99 -lm none -lzm off -fa off,on -t 4 -ub 128) ===
+Running as unit: run-u96.service; invocation ID: ab51a08b771848a4bfc14d61729efbab
+ggml-spacemit: num_cores=4, core_ids=auto, arch_id=0xa03c, vlen=32, shared_mem=131072, use_ime1=1, use_ime2=0
+ggml-spacemit: Spacemit backend (experimental) : allocating new registry
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch |  fa | dev          |         lm | lazy_mode  |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | --: | ------------ | ---------: | ---------- | --------------: | -------------------: |
+| qwen35 2B Q4_0                 | 1011.85 MiB |     1.88 B | SPACEMIT   |  99 |       4 |      128 |   0 | SPACEMIT0    |       none | off        |           pp512 |         16.14 ± 0.07 |
+| qwen35 2B Q4_0                 | 1011.85 MiB |     1.88 B | SPACEMIT   |  99 |       4 |      128 |   0 | SPACEMIT0    |       none | off        |           tg128 |          3.57 ± 0.00 |
+| qwen35 2B Q4_0                 | 1011.85 MiB |     1.88 B | SPACEMIT   |  99 |       4 |      128 |   1 | SPACEMIT0    |       none | off        |           pp512 |         19.02 ± 0.02 |
+| qwen35 2B Q4_0                 | 1011.85 MiB |     1.88 B | SPACEMIT   |  99 |       4 |      128 |   1 | SPACEMIT0    |       none | off        |           tg128 |          3.60 ± 0.01 |
+
+build: a6d4a24 (1)
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 5min 28.997s
+CPU time consumed: 26min 38.150s
+Memory peak: 276.0K
+Memory swap peak: 0B
+=== [2] 4B embQ4-gdnQ8 on v0.2.7 SPACEMIT0 (-dev SPACEMIT0 -ngl 99 -lm none -lzm off -fa off,on -t 4 -ub 128) ===
+Running as unit: run-u97.service; invocation ID: 14840b4e535c4fd9b303064e301b05a2
+ggml-spacemit: num_cores=4, core_ids=auto, arch_id=0xa03c, vlen=32, shared_mem=131072, use_ime1=1, use_ime2=0
+ggml-spacemit: Spacemit backend (experimental) : allocating new registry
+| model                          |       size |     params | backend    | ngl | threads | n_ubatch |  fa | dev          |         lm | lazy_mode  |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ------: | -------: | --: | ------------ | ---------: | ---------- | --------------: | -------------------: |
+| qwen35 4B Q4_0                 |   2.21 GiB |     4.21 B | SPACEMIT   |  99 |       4 |      128 |   0 | SPACEMIT0    |       none | off        |           pp512 |          6.81 ± 0.01 |
