@@ -1,0 +1,13 @@
+=== deploy_env 
+--- dpkg ---
+=\n--- ours-*.gguf ---
+-rw-r--r-- 1 root root 1202486880 10月20日 13:11 /root/k1llm/models/gguf/ours-2B-Q4_0.gguf
+-rw-r--r-- 1 root root 1274396480 10月20日 13:20 /root/k1llm/models/gguf/ours-2B-Q4_K_M.gguf
+-rw-r--r-- 1 root root 2012012128 10月20日 13:12 /root/k1llm/models/gguf/ours-2B-Q8_0.gguf
+-rw-r--r-- 1 root root 2543899136 11月 2日 00:41 /root/k1llm/models/gguf/ours-4B-Q4_0.gguf
+-rw-r--r-- 1 root root 2708804320 11月 2日 01:01 /root/k1llm/models/gguf/ours-4B-Q4_K_M.gguf
+--- sha256 ---
+41e5c162fa2e6e01aae1161d8b5c416f06a129e6ecce7836168a3ede65af991b  /root/k1llm/models/gguf/ours-2B-Q4_0.gguf
+78d70f6367fc65b468a2fa182a3794a42890342a92363d1068e72196004aa9d7  /root/k1llm/models/gguf/ours-4B-Q4_0.gguf
+--- dpkg (fixed) ---
+ii  llama.cpp-tools-spacemit                        0.1.1-bpo1+6                            riscv64      auto-generated package by debmake

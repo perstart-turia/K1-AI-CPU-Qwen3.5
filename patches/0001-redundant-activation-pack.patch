@@ -1,0 +1,109 @@
+# ============================================================================
+# 0001 — WP2b candidate: eliminate redundant activation packing (v1, SUPERSEDED)
+#
+# Applies to: llama.cpp f12aaa344, ggml/src/ggml-cpu/spacemit/ime.cpp
+# Switch    : LLAMA_SPACEMIT_SCHED_OPT=1 (default OFF; unset behaves exactly
+#             like upstream)
+#
+# STATUS: v1 is BROKEN and must not be used alone. Its cache key used
+# src1->data (a raw address). llama.cpp's graph allocator (gallocr) reuses
+# memory regions for tensors with disjoint lifetimes, so two *different*
+# activations can share an address; v1 then skipped a required re-pack and
+# produced wrong logits. Caught by the byte-identical A/B check on the first
+# generated token (see results/wp2_ab.md). Kept as process evidence only.
+# Use 0001 + 0001a (= v2) instead.
+# ============================================================================
+diff --git a/ggml/src/ggml-cpu/spacemit/ime.cpp b/ggml/src/ggml-cpu/spacemit/ime.cpp
+index 81e86b9dd..32baea289 100644
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -81,6 +81,44 @@ struct TLSContext {
+ 
+ thread_local TLSContext tls_context;
+ 
++// --- LLAMA_SPACEMIT_SCHED_OPT: redundant activation-pack elimination ---
++static inline bool sched_opt_enabled() {
++    static int v = -1;
++    if (v < 0) {
++        const char * e = getenv("LLAMA_SPACEMIT_SCHED_OPT");
++        v = (e != nullptr && e[0] != '\0' && e[0] != '0') ? 1 : 0;
++    }
++    return v == 1;
++}
++
++struct pack_key_t {
++    const void * ptr    = nullptr;
++    int64_t      ne     = 0;
++    int64_t      stride = 0;
++    int64_t      m      = 0;
++    bool         valid  = false;
++};
++
++thread_local pack_key_t g_pack_key;
++
++static inline bool pack_key_matches(const void * ptr, int64_t ne, int64_t stride, int64_t m) {
++    return g_pack_key.valid && g_pack_key.ptr == ptr && g_pack_key.ne == ne &&
++           g_pack_key.stride == stride && g_pack_key.m == m;
++}
++
++static inline void pack_key_store(const void * ptr, int64_t ne, int64_t stride, int64_t m) {
++    g_pack_key.ptr    = ptr;
++    g_pack_key.ne     = ne;
++    g_pack_key.stride = stride;
++    g_pack_key.m      = m;
++    g_pack_key.valid  = true;
++}
++
++static inline void pack_key_reset() {
++    g_pack_key.valid = false;
++}
++// --- end LLAMA_SPACEMIT_SCHED_OPT helpers ---
++
+ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> constexpr size_t get_repacked_block_type_size() {
+     if constexpr (std::is_same_v<BLOC_TYPE, block_q6_K> || std::is_same_v<BLOC_TYPE, block_q8_0>) {
+         return sizeof(block_q8_0);
+@@ -361,6 +399,15 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+         GGML_ASSERT(barrier_idx < spine_init_barrier_count);
+         spine_barrier_t * cur_barrier = &global_spine_env_info.init_barrier[barrier_idx];
+ 
++        // LLAMA_SPACEMIT_SCHED_OPT=1: skip re-quantising an activation that the
++        // preceding MUL_MAT node already packed into this work buffer.
++        const bool        sp_reuse_pack =
++            sched_opt_enabled() && pack_key_matches(src1->data, ggml_nelements(src1), row_stride_a, gemm_m);
++        const int64_t     sp_ne         = ggml_nelements(src1);
++
++        if (sp_reuse_pack) {
++            // packed rows in params->wdata are up to date for this node
++        } else
+         if (gemm_m == 1) {
+             int task_per_thread = spacemit_kernels::div_round_up(a_k_blks, nth);
+             int a_blk_start     = ith * task_per_thread;
+@@ -393,6 +440,10 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+             }
+         }
+ 
++        if (!sp_reuse_pack) {
++            pack_key_store(src1->data, sp_ne, row_stride_a, gemm_m);
++        }
++
+         ggml_barrier(params->threadpool);
+ 
+         const int64_t gemm_m_stride     = gemm_n / gemm_m > 64 ? gemm_m : 16;
+@@ -546,6 +597,7 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS> class tensor_
+     }
+ 
+     void forward_mul_mat_id(ggml_compute_params * params, ggml_tensor * op) {
++        pack_key_reset();
+         constexpr size_t a_blk_len = INTER_SIZE;
+         constexpr size_t b_blk_len = INTER_SIZE;
+ 
+@@ -1705,6 +1757,9 @@ static int bind_ai_thread() {
+ }
+ 
+ void ggml_backend_cpu_riscv64_spacemit_set_numa_thread_affinity(int thread_n) {
++    if (ggml::cpu::riscv64_spacemit::sched_opt_enabled()) {
++        ggml::cpu::riscv64_spacemit::pack_key_reset();
++    }
+     int cpu_id = sched_getcpu();
+     if (ggml::cpu::riscv64_spacemit::global_spine_env_info.use_ime2 &&
+         !((1 << cpu_id) & ggml::cpu::riscv64_spacemit::global_spine_env_info.cpu_mask)) {

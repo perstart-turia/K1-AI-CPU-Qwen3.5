@@ -1,0 +1,802 @@
+===== ours-2B-Q4_0 1k 2026-11-02T13:06:28+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.833 I main: llama backend init
+0.00.017.908 I main: load the model and apply lora adapter, if any
+0.00.017.966 I common_init_result: fitting params to device memory ...
+0.00.017.970 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.189.866 I common_params_fit_impl: projected to use 960 MiB of host memory vs. 15887 MiB of total host memory
+0.11.787.843 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.11.920.510 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.347.878 I main: llama threadpool init, n_threads = 4
+0.12.348.008 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.348.945 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.348.970 I 
+0.12.349.221 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.349.238 I 
+0.12.370.947 I sampler seed: 2807488208
+0.12.371.051 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.371.097 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.371.102 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.371.105 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+1.38.042.347 I common_perf_print:    sampling time =     283.40 ms
+1.38.042.411 I common_perf_print:    samplers time =     237.40 ms /  1012 tokens
+1.38.042.431 I common_perf_print:        load time =    7275.30 ms
+1.38.042.439 I common_perf_print: prompt eval time =   74440.22 ms /   973 tokens (   76.51 ms per token,    13.07 tokens per second)
+1.38.042.445 I common_perf_print:        eval time =   10940.37 ms /    38 runs   (  287.90 ms per token,     3.47 tokens per second)
+1.38.042.449 I common_perf_print:       total time =   85694.56 ms /  1011 tokens
+1.38.042.455 I common_perf_print: unaccounted time =      30.57 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+1.38.042.457 I common_perf_print:    graphs reused =         37
+memcap: peak=968.5 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 1k rc=0 -----
+PEAKFILE: peak_bytes=1015566336 peak_mb=968 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-2B-Q4_0 2k 2026-11-02T13:08:07+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.663 I main: llama backend init
+0.00.016.735 I main: load the model and apply lora adapter, if any
+0.00.016.794 I common_init_result: fitting params to device memory ...
+0.00.016.797 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.195.601 I common_params_fit_impl: projected to use 960 MiB of host memory vs. 15887 MiB of total host memory
+0.11.814.837 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.11.948.955 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.361.970 I main: llama threadpool init, n_threads = 4
+0.12.362.089 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.362.978 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.362.983 I 
+0.12.363.226 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.363.229 I 
+0.12.401.761 I sampler seed: 1986576259
+0.12.402.040 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.402.344 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.402.425 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.402.502 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+2.52.404.207 I common_perf_print:    sampling time =     282.95 ms
+2.52.404.310 I common_perf_print:    samplers time =     236.73 ms /  1870 tokens
+2.52.404.394 I common_perf_print:        load time =    7281.41 ms
+2.52.404.470 I common_perf_print: prompt eval time =  148062.79 ms /  1831 tokens (   80.86 ms per token,    12.37 tokens per second)
+2.52.404.545 I common_perf_print:        eval time =   11640.10 ms /    38 runs   (  306.32 ms per token,     3.26 tokens per second)
+2.52.404.611 I common_perf_print:       total time =  160042.43 ms /  1869 tokens
+2.52.404.677 I common_perf_print: unaccounted time =      56.59 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+2.52.404.742 I common_perf_print:    graphs reused =         37
+memcap: peak=973.5 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 2k rc=0 -----
+PEAKFILE: peak_bytes=1020776448 peak_mb=973 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-2B-Q4_0 4k 2026-11-02T13:11:01+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.772 I main: llama backend init
+0.00.016.839 I main: load the model and apply lora adapter, if any
+0.00.016.894 I common_init_result: fitting params to device memory ...
+0.00.016.898 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.240.942 I common_params_fit_impl: projected to use 1030 MiB of host memory vs. 15887 MiB of total host memory
+0.11.893.692 W llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.12.079.305 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.482.113 I main: llama threadpool init, n_threads = 4
+0.12.482.293 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.483.155 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.483.181 I 
+0.12.483.435 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.483.452 I 
+0.12.556.565 I sampler seed: 105433130
+0.12.556.646 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.556.684 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.556.688 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.556.691 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+5.24.315.646 I common_perf_print:    sampling time =     290.54 ms
+5.24.315.660 I common_perf_print:    samplers time =     245.04 ms /  3588 tokens
+5.24.315.684 I common_perf_print:        load time =    7324.87 ms
+5.24.315.705 I common_perf_print: prompt eval time =  299623.16 ms /  3549 tokens (   84.42 ms per token,    11.84 tokens per second)
+5.24.315.712 I common_perf_print:        eval time =   11838.74 ms /    38 runs   (  311.55 ms per token,     3.21 tokens per second)
+5.24.315.716 I common_perf_print:       total time =  311833.58 ms /  3587 tokens
+5.24.315.722 I common_perf_print: unaccounted time =      81.14 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+5.24.315.724 I common_perf_print:    graphs reused =         36
+memcap: peak=1079.4 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 4k rc=0 -----
+PEAKFILE: peak_bytes=1131831296 peak_mb=1079 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-2B-Q4_0 6k 2026-11-02T13:16:26+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.073 I main: llama backend init
+0.00.017.140 I main: load the model and apply lora adapter, if any
+0.00.017.197 I common_init_result: fitting params to device memory ...
+0.00.017.202 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.176.086 I common_params_fit_impl: projected to use 1030 MiB of host memory vs. 15887 MiB of total host memory
+0.11.765.370 W llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.11.953.043 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.367.780 I main: llama threadpool init, n_threads = 4
+0.12.367.899 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.368.791 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.368.816 I 
+0.12.369.082 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.369.098 I 
+0.12.478.978 I sampler seed: 1380027685
+0.12.479.066 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.479.104 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.479.109 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.479.111 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+8.04.875.082 I common_perf_print:    sampling time =     342.98 ms
+8.04.875.099 I common_perf_print:    samplers time =     297.06 ms /  5306 tokens
+8.04.875.115 I common_perf_print:        load time =    7319.09 ms
+8.04.875.129 I common_perf_print: prompt eval time =  459678.73 ms /  5267 tokens (   87.28 ms per token,    11.46 tokens per second)
+8.04.875.140 I common_perf_print:        eval time =   12369.70 ms /    38 runs   (  325.52 ms per token,     3.07 tokens per second)
+8.04.875.147 I common_perf_print:       total time =  472507.35 ms /  5305 tokens
+8.04.875.154 I common_perf_print: unaccounted time =     115.94 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+8.04.875.156 I common_perf_print:    graphs reused =         37
+memcap: peak=1125.0 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 6k rc=0 -----
+PEAKFILE: peak_bytes=1179693056 peak_mb=1125 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-2B-Q4_0 8k 2026-11-02T13:24:33+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.746 I main: llama backend init
+0.00.017.820 I main: load the model and apply lora adapter, if any
+0.00.017.884 I common_init_result: fitting params to device memory ...
+0.00.017.887 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.200.950 I common_params_fit_impl: projected to use 1104 MiB of host memory vs. 15887 MiB of total host memory
+0.11.832.303 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.12.123.358 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.577.976 I main: llama threadpool init, n_threads = 4
+0.12.578.108 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.579.016 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.579.048 I 
+0.12.579.349 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.579.372 I 
+0.12.753.350 I sampler seed: 320933840
+0.12.753.441 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.753.484 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.753.489 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.753.491 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+10.58.515.440 I common_perf_print:    sampling time =     290.66 ms
+10.58.515.447 I common_perf_print:    samplers time =     244.18 ms /  7019 tokens
+10.58.515.463 I common_perf_print:        load time =    7482.65 ms
+10.58.515.471 I common_perf_print: prompt eval time =  632330.51 ms /  6980 tokens (   90.59 ms per token,    11.04 tokens per second)
+10.58.515.493 I common_perf_print:        eval time =   13137.67 ms /    38 runs   (  345.73 ms per token,     2.89 tokens per second)
+10.58.515.497 I common_perf_print:       total time =  645937.50 ms /  7018 tokens
+10.58.515.503 I common_perf_print: unaccounted time =     178.66 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+10.58.515.514 I common_perf_print:    graphs reused =         37
+memcap: peak=1260.1 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 8k rc=0 -----
+PEAKFILE: peak_bytes=1321271296 peak_mb=1260 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-2B-Q4_0 10k 2026-11-02T13:35:32+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.638 I main: llama backend init
+0.00.017.702 I main: load the model and apply lora adapter, if any
+0.00.017.760 I common_init_result: fitting params to device memory ...
+0.00.017.764 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.179.364 I common_params_fit_impl: projected to use 1104 MiB of host memory vs. 15887 MiB of total host memory
+0.11.806.489 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.12.107.213 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.541.744 I main: llama threadpool init, n_threads = 4
+0.12.541.860 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.542.715 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.542.736 I 
+0.12.543.000 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.543.014 I 
+0.12.719.709 I sampler seed: 3239926988
+0.12.719.797 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.719.838 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.719.842 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.719.845 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+14.03.259.156 I common_perf_print:    sampling time =     293.10 ms
+14.03.259.164 I common_perf_print:    samplers time =     245.95 ms /  8740 tokens
+14.03.259.189 I common_perf_print:        load time =    7472.56 ms
+14.03.259.203 I common_perf_print: prompt eval time =  816414.56 ms /  8701 tokens (   93.83 ms per token,    10.66 tokens per second)
+14.03.259.213 I common_perf_print:        eval time =   13830.42 ms /    38 runs   (  363.96 ms per token,     2.75 tokens per second)
+14.03.259.217 I common_perf_print:       total time =  830717.46 ms /  8739 tokens
+14.03.259.226 I common_perf_print: unaccounted time =     179.37 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+14.03.259.273 I common_perf_print:    graphs reused =         36
+memcap: peak=1310.8 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_0 10k rc=0 -----
+PEAKFILE: peak_bytes=1374437376 peak_mb=1310 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== DONE_ours-2B-Q4_0 2026-11-02T13:49:37+08:00 =====
+===== ours-4B-Q4_0 1k 2026-11-02T13:49:37+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.455 I main: llama backend init
+0.00.016.526 I main: load the model and apply lora adapter, if any
+0.00.016.587 I common_init_result: fitting params to device memory ...
+0.00.016.591 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.252.439 I common_params_fit_impl: projected to use 1179 MiB of host memory vs. 15887 MiB of total host memory
+0.22.723.718 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.22.997.802 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.23.850.477 I main: llama threadpool init, n_threads = 4
+0.23.850.603 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.23.851.554 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.23.851.579 I 
+0.23.851.842 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.23.851.859 I 
+0.23.872.138 I sampler seed: 3219105896
+0.23.872.225 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.23.872.283 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.23.872.288 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.23.872.290 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+3.58.204.089 I common_perf_print:    sampling time =     284.10 ms
+3.58.204.098 I common_perf_print:    samplers time =     238.69 ms /  1012 tokens
+3.58.204.117 I common_perf_print:        load time =   18704.12 ms
+3.58.204.125 I common_perf_print: prompt eval time =  191045.56 ms /   973 tokens (  196.35 ms per token,     5.09 tokens per second)
+3.58.204.131 I common_perf_print:        eval time =   22994.90 ms /    38 runs   (  605.13 ms per token,     1.65 tokens per second)
+3.58.204.135 I common_perf_print:       total time =  214353.65 ms /  1011 tokens
+3.58.204.140 I common_perf_print: unaccounted time =      29.09 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+3.58.204.142 I common_perf_print:    graphs reused =         37
+memcap: peak=2297.8 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 1k rc=0 -----
+PEAKFILE: peak_bytes=2409402368 peak_mb=2297 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-4B-Q4_0 2k 2026-11-02T13:53:37+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.787 I main: llama backend init
+0.00.016.854 I main: load the model and apply lora adapter, if any
+0.00.016.910 I common_init_result: fitting params to device memory ...
+0.00.016.913 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.344.202 I common_params_fit_impl: projected to use 1179 MiB of host memory vs. 15887 MiB of total host memory
+0.21.495.707 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.21.779.243 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.22.631.481 I main: llama threadpool init, n_threads = 4
+0.22.631.605 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.22.632.508 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.22.632.532 I 
+0.22.632.799 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.22.632.818 I 
+0.22.672.694 I sampler seed: 1991228399
+0.22.672.786 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.22.672.843 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.22.672.850 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.22.672.853 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+7.08.265.294 I common_perf_print:    sampling time =     284.14 ms
+7.08.265.302 I common_perf_print:    samplers time =     238.47 ms /  1870 tokens
+7.08.265.321 I common_perf_print:        load time =   17423.20 ms
+7.08.265.330 I common_perf_print: prompt eval time =  380184.28 ms /  1831 tokens (  207.64 ms per token,     4.82 tokens per second)
+7.08.265.337 I common_perf_print:        eval time =   25116.11 ms /    38 runs   (  660.95 ms per token,     1.51 tokens per second)
+7.08.265.340 I common_perf_print:       total time =  405633.85 ms /  1869 tokens
+7.08.265.346 I common_perf_print: unaccounted time =      49.32 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+7.08.265.348 I common_perf_print:    graphs reused =         37
+memcap: peak=2325.6 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 2k rc=0 -----
+PEAKFILE: peak_bytes=2438594560 peak_mb=2325 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-4B-Q4_0 4k 2026-11-02T14:00:47+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.767 I main: llama backend init
+0.00.016.842 I main: load the model and apply lora adapter, if any
+0.00.016.898 I common_init_result: fitting params to device memory ...
+0.00.016.902 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.260.748 I common_params_fit_impl: projected to use 1302 MiB of host memory vs. 15887 MiB of total host memory
+0.21.403.509 W llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.21.815.110 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.22.683.896 I main: llama threadpool init, n_threads = 4
+0.22.684.015 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.22.684.894 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.22.684.915 I 
+0.22.685.176 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.22.685.191 I 
+0.22.758.645 I sampler seed: 913212341
+0.22.758.728 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.22.758.766 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.22.758.769 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 128, n_keep = 0
+0.22.758.771 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+13.28.804.302 I common_perf_print:    sampling time =     290.89 ms
+13.28.804.308 I common_perf_print:    samplers time =     245.11 ms /  3588 tokens
+13.28.804.331 I common_perf_print:        load time =   17548.75 ms
+13.28.804.339 I common_perf_print: prompt eval time =  760286.82 ms /  3549 tokens (  214.23 ms per token,     4.67 tokens per second)
+13.28.804.345 I common_perf_print:        eval time =   25461.22 ms /    38 runs   (  670.03 ms per token,     1.49 tokens per second)
+13.28.804.349 I common_perf_print:       total time =  786120.44 ms /  3587 tokens
+13.28.804.354 I common_perf_print: unaccounted time =      81.52 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+13.28.804.356 I common_perf_print:    graphs reused =         36
+memcap: peak=2545.7 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 4k rc=0 -----
+PEAKFILE: peak_bytes=2669400064 peak_mb=2545 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-4B-Q4_0 6k 2026-11-02T14:14:17+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.056 I main: llama backend init
+0.00.017.121 I main: load the model and apply lora adapter, if any
+0.00.017.182 I common_init_result: fitting params to device memory ...
+0.00.017.186 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.275.092 I common_params_fit_impl: projected to use 1302 MiB of host memory vs. 15887 MiB of total host memory
+0.21.394.371 W llama_context: n_ctx_seq (8192) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.21.804.502 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.22.687.407 I main: llama threadpool init, n_threads = 4
+0.22.687.536 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.22.688.413 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.22.688.416 I 
+0.22.688.667 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.22.688.670 I 
+0.22.798.374 I sampler seed: 2999144825
+0.22.798.463 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.22.798.509 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.22.798.514 I generate: n_ctx = 8192, n_batch = 2048, n_predict = 128, n_keep = 0
+0.22.798.516 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+20.21.295.266 I common_perf_print:    sampling time =     338.06 ms
+20.21.295.282 I common_perf_print:    samplers time =     292.51 ms /  5306 tokens
+20.21.295.304 I common_perf_print:        load time =   17552.61 ms
+20.21.295.315 I common_perf_print: prompt eval time = 1170880.82 ms /  5267 tokens (  222.31 ms per token,     4.50 tokens per second)
+20.21.295.322 I common_perf_print:        eval time =   27273.34 ms /    38 runs   (  717.72 ms per token,     1.39 tokens per second)
+20.21.295.326 I common_perf_print:       total time = 1198607.91 ms /  5305 tokens
+20.21.295.332 I common_perf_print: unaccounted time =     115.69 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+20.21.295.334 I common_perf_print:    graphs reused =         37
+memcap: peak=2639.7 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 6k rc=0 -----
+PEAKFILE: peak_bytes=2767925248 peak_mb=2639 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-4B-Q4_0 8k 2026-11-02T14:34:40+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.040 I main: llama backend init
+0.00.017.112 I main: load the model and apply lora adapter, if any
+0.00.017.170 I common_init_result: fitting params to device memory ...
+0.00.017.174 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.264.039 I common_params_fit_impl: projected to use 1650 MiB of host memory vs. 15887 MiB of total host memory
+0.21.375.170 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.22.079.439 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.23.020.937 I main: llama threadpool init, n_threads = 4
+0.23.021.084 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.23.022.055 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.23.022.089 I 
+0.23.022.395 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.23.022.417 I 
+0.23.193.313 I sampler seed: 2337751151
+0.23.193.412 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.23.193.458 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.23.193.462 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.23.193.464 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+27.48.686.978 I common_perf_print:    sampling time =     295.85 ms
+27.48.687.084 I common_perf_print:    samplers time =     248.18 ms /  7019 tokens
+27.48.687.106 I common_perf_print:        load time =   17855.58 ms
+27.48.687.113 I common_perf_print: prompt eval time = 1615984.04 ms /  6980 tokens (  231.52 ms per token,     4.32 tokens per second)
+27.48.687.119 I common_perf_print:        eval time =   29210.78 ms /    38 runs   (  768.70 ms per token,     1.30 tokens per second)
+27.48.687.123 I common_perf_print:       total time = 1645666.18 ms /  7018 tokens
+27.48.687.129 I common_perf_print: unaccounted time =     175.51 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+27.48.687.130 I common_perf_print:    graphs reused =         37
+memcap: peak=2958.8 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 8k rc=0 -----
+PEAKFILE: peak_bytes=3102494720 peak_mb=2958 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== ours-4B-Q4_0 10k 2026-11-02T15:02:31+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.018.619 I main: llama backend init
+0.00.018.702 I main: load the model and apply lora adapter, if any
+0.00.018.771 I common_init_result: fitting params to device memory ...
+0.00.018.778 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.308.205 I common_params_fit_impl: projected to use 1650 MiB of host memory vs. 15887 MiB of total host memory
+0.21.522.507 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.22.218.682 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.23.140.426 I main: llama threadpool init, n_threads = 4
+0.23.140.555 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.23.141.440 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.23.141.461 I 
+0.23.141.719 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.23.141.736 I 
+0.23.320.259 I sampler seed: 729914541
+0.23.320.353 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.23.320.393 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.23.320.397 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.23.320.399 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+36.10.311.249 I common_perf_print:    sampling time =     299.41 ms
+36.10.311.338 I common_perf_print:    samplers time =     251.02 ms /  8740 tokens
+36.10.311.357 I common_perf_print:        load time =   17935.37 ms
+36.10.311.364 I common_perf_print: prompt eval time = 2115348.53 ms /  8701 tokens (  243.12 ms per token,     4.11 tokens per second)
+36.10.311.371 I common_perf_print:        eval time =   31342.40 ms /    38 runs   (  824.80 ms per token,     1.21 tokens per second)
+36.10.311.374 I common_perf_print:       total time = 2147170.94 ms /  8739 tokens
+36.10.311.381 I common_perf_print: unaccounted time =     180.60 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+36.10.311.383 I common_perf_print:    graphs reused =         36
+memcap: peak=3061.3 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_0 10k rc=0 -----
+PEAKFILE: peak_bytes=3210059776 peak_mb=3061 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== DONE_ours-4B-Q4_0 2026-11-02T15:38:43+08:00 =====
+===== ours-2B-Q4_K_M 10k 2026-11-02T15:45:16+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.018.524 I main: llama backend init
+0.00.018.602 I main: load the model and apply lora adapter, if any
+0.00.018.669 I common_init_result: fitting params to device memory ...
+0.00.018.672 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.210.067 I common_params_fit_impl: projected to use 1322 MiB of host memory vs. 15887 MiB of total host memory
+0.17.754.053 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.18.055.481 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.18.576.522 I main: llama threadpool init, n_threads = 4
+0.18.576.659 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.18.577.540 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.18.577.570 I 
+0.18.577.815 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.18.577.833 I 
+0.18.778.195 I sampler seed: 1330789642
+0.18.778.290 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.18.778.331 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.18.778.337 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.18.778.339 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+17.28.849.901 I common_perf_print:    sampling time =     296.31 ms
+17.28.849.919 I common_perf_print:    samplers time =     250.15 ms /  8740 tokens
+17.28.849.936 I common_perf_print:        load time =   13481.10 ms
+17.28.849.949 I common_perf_print: prompt eval time = 1014251.91 ms /  8701 tokens (  116.57 ms per token,     8.58 tokens per second)
+17.28.849.956 I common_perf_print:        eval time =   15522.95 ms /    38 runs   (  408.50 ms per token,     2.45 tokens per second)
+17.28.849.960 I common_perf_print:       total time = 1030273.42 ms /  8739 tokens
+17.28.849.965 I common_perf_print: unaccounted time =     202.25 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+17.28.849.967 I common_perf_print:    graphs reused =         36
+memcap: peak=1235.3 MiB oom_kill=0 rc=0
+----- ours-2B-Q4_K_M 10k rc=0 -----
+PEAKFILE: peak_bytes=1295351808 peak_mb=1235 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== DONE_ours-2B-Q4_K_M 2026-11-02T16:02:47+08:00 =====
+===== ours-4B-Q4_K_M 10k 2026-11-02T16:02:47+08:00 =====
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.417 I main: llama backend init
+0.00.017.487 I main: load the model and apply lora adapter, if any
+0.00.017.546 I common_init_result: fitting params to device memory ...
+0.00.017.550 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.285.926 I common_params_fit_impl: projected to use 2150 MiB of host memory vs. 15887 MiB of total host memory
+0.36.795.654 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.37.487.676 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.38.671.015 I main: llama threadpool init, n_threads = 4
+0.38.671.146 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.38.672.130 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.38.672.156 I 
+0.38.672.426 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.38.672.444 I 
+0.38.851.485 I sampler seed: 3368820331
+0.38.851.580 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.38.851.627 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.38.851.631 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.38.851.633 I 
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+43.25.402.083 I common_perf_print:    sampling time =     298.65 ms
+43.25.402.090 I common_perf_print:    samplers time =     252.57 ms /  8740 tokens
+43.25.402.129 I common_perf_print:        load time =   33518.70 ms
+43.25.402.144 I common_perf_print: prompt eval time = 2530852.94 ms /  8701 tokens (  290.87 ms per token,     3.44 tokens per second)
+43.25.402.151 I common_perf_print:        eval time =   35398.15 ms /    38 runs   (  931.53 ms per token,     1.07 tokens per second)
+43.25.402.160 I common_perf_print:       total time = 2566731.13 ms /  8739 tokens
+43.25.402.167 I common_perf_print: unaccounted time =     181.38 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+43.25.402.173 I common_perf_print:    graphs reused =         36
+memcap: peak=2897.3 MiB oom_kill=0 rc=0
+----- ours-4B-Q4_K_M 10k rc=0 -----
+PEAKFILE: peak_bytes=3037995008 peak_mb=2897 oom_kill=0 oom_group_kill=0 memcap=7G 
+===== DONE_ours-4B-Q4_K_M 2026-11-02T16:46:14+08:00 =====

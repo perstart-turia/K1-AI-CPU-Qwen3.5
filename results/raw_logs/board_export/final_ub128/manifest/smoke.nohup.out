@@ -1,0 +1,13 @@
+===== smoke_2B_B 2026-11-03T12:48:18+08:00 ub=512 =====
+[phase1] smoke_2B_B rc=0 prompt=538t/41911ms/12.837tps decode=15r/4261ms/3.520tps ttft~42195ms peak=965MiB
+----- smoke_2B_B rc=0 -----
+===== smoke_2B_O 2026-11-03T12:49:18+08:00 ub=128 =====
+[phase1] smoke_2B_O rc=0 prompt=538t/39652ms/13.568tps decode=15r/4220ms/3.555tps ttft~39934ms peak=916MiB
+----- smoke_2B_O rc=0 -----
+===== smoke_4B_B 2026-11-03T12:50:16+08:00 ub=512 =====
+[phase1] smoke_4B_B rc=0 prompt=538t/106146ms/5.068tps decode=15r/8955ms/1.675tps ttft~106743ms peak=2283MiB
+----- smoke_4B_B rc=0 -----
+===== smoke_4B_O 2026-11-03T12:52:36+08:00 ub=128 =====
+[phase1] smoke_4B_O rc=0 prompt=538t/84243ms/6.386tps decode=15r/8963ms/1.674tps ttft~84841ms peak=2215MiB
+----- smoke_4B_O rc=0 -----
+SMOKE_DONE 2026-11-03T12:54:34+08:00

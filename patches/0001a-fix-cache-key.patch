@@ -1,0 +1,66 @@
+# ============================================================================
+# 0001a - WP2b fix on top of 0001: key the pack cache on tensor identity
+#
+# Applies to: 0001-patched ime.cpp (same commit f12aaa344)
+# Change    : pack_key_t keyed by (const ggml_tensor *) src1 instead of
+#             src1->data. Tensor objects are unique within a graph compute;
+#             the key is still reset once per graph compute, so a later
+#             ubatch reusing the same tensor object cannot inherit stale rows.
+# Rationale : v1 false-hit due to gallocr address reuse -> design_impl.md 4.1.
+# Apply with: git apply 0001-redundant-activation-pack.patch 0001a-fix-cache-key.patch
+# NOTE      : v2 still failed the byte-identical A/B check, so the mechanism is
+#             NOT shipped. Kept as process evidence only.
+# ============================================================================
+
+--- a/ggml/src/ggml-cpu/spacemit/ime.cpp
++++ b/ggml/src/ggml-cpu/spacemit/ime.cpp
+@@ -92,22 +92,22 @@
+ }
+ 
+ struct pack_key_t {
+-    const void * ptr    = nullptr;
+-    int64_t      ne     = 0;
+-    int64_t      stride = 0;
+-    int64_t      m      = 0;
+-    bool         valid  = false;
++    const ggml_tensor * tensor = nullptr;
++    int64_t             ne     = 0;
++    int64_t             stride = 0;
++    int64_t             m      = 0;
++    bool                valid  = false;
+ };
+ 
+ thread_local pack_key_t g_pack_key;
+ 
+-static inline bool pack_key_matches(const void * ptr, int64_t ne, int64_t stride, int64_t m) {
+-    return g_pack_key.valid && g_pack_key.ptr == ptr && g_pack_key.ne == ne &&
++static inline bool pack_key_matches(const ggml_tensor * tensor, int64_t ne, int64_t stride, int64_t m) {
++    return g_pack_key.valid && g_pack_key.tensor == tensor && g_pack_key.ne == ne &&
+            g_pack_key.stride == stride && g_pack_key.m == m;
+ }
+ 
+-static inline void pack_key_store(const void * ptr, int64_t ne, int64_t stride, int64_t m) {
+-    g_pack_key.ptr    = ptr;
++static inline void pack_key_store(const ggml_tensor * tensor, int64_t ne, int64_t stride, int64_t m) {
++    g_pack_key.tensor = tensor;
+     g_pack_key.ne     = ne;
+     g_pack_key.stride = stride;
+     g_pack_key.m      = m;
+@@ -402,7 +402,7 @@
+         // LLAMA_SPACEMIT_SCHED_OPT=1: skip re-quantising an activation that the
+         // preceding MUL_MAT node already packed into this work buffer.
+         const bool        sp_reuse_pack =
+-            sched_opt_enabled() && pack_key_matches(src1->data, ggml_nelements(src1), row_stride_a, gemm_m);
++            sched_opt_enabled() && pack_key_matches(src1, ggml_nelements(src1), row_stride_a, gemm_m);
+         const int64_t     sp_ne         = ggml_nelements(src1);
+ 
+         if (sp_reuse_pack) {
+@@ -441,7 +441,7 @@
+         }
+ 
+         if (!sp_reuse_pack) {
+-            pack_key_store(src1->data, sp_ne, row_stride_a, gemm_m);
++            pack_key_store(src1, sp_ne, row_stride_a, gemm_m);
+         }
+ 
+         ggml_barrier(params->threadpool);

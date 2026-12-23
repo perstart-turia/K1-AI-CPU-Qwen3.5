@@ -1,0 +1,37 @@
+===== ttft_2B_B_r1 2026-11-03T12:55:50+08:00 ub=512 =====
+[phase1] ttft_2B_B_r1 rc=0 prompt=538t/41549ms/12.948tps decode=127r/36245ms/3.504tps ttft~41835ms peak=965MiB
+----- ttft_2B_B_r1 rc=0 -----
+===== ttft_2B_O_r1 2026-11-03T12:57:22+08:00 ub=128 =====
+[phase1] ttft_2B_O_r1 rc=0 prompt=538t/40719ms/13.213tps decode=127r/36380ms/3.491tps ttft~41005ms peak=916MiB
+----- ttft_2B_O_r1 rc=0 -----
+===== ttft_2B_O_r2 2026-11-03T12:58:54+08:00 ub=128 =====
+[phase1] ttft_2B_O_r2 rc=0 prompt=538t/40183ms/13.389tps decode=127r/36174ms/3.511tps ttft~40468ms peak=916MiB
+----- ttft_2B_O_r2 rc=0 -----
+===== ttft_2B_B_r2 2026-11-03T13:00:25+08:00 ub=512 =====
+[phase1] ttft_2B_B_r2 rc=0 prompt=538t/41814ms/12.867tps decode=127r/36073ms/3.521tps ttft~42098ms peak=968MiB
+----- ttft_2B_B_r2 rc=0 -----
+===== ttft_2B_B_r3 2026-11-03T13:01:57+08:00 ub=512 =====
+[phase1] ttft_2B_B_r3 rc=0 prompt=538t/41336ms/13.015tps decode=127r/36104ms/3.518tps ttft~41620ms peak=965MiB
+----- ttft_2B_B_r3 rc=0 -----
+===== ttft_2B_O_r3 2026-11-03T13:03:29+08:00 ub=128 =====
+[phase1] ttft_2B_O_r3 rc=0 prompt=538t/40517ms/13.278tps decode=127r/36198ms/3.509tps ttft~40802ms peak=916MiB
+----- ttft_2B_O_r3 rc=0 -----
+===== ttft_4B_B_r1 2026-11-03T13:05:01+08:00 ub=512 =====
+[phase1] ttft_4B_B_r1 rc=0 prompt=538t/106161ms/5.068tps decode=127r/75881ms/1.674tps ttft~106758ms peak=2283MiB
+----- ttft_4B_B_r1 rc=0 -----
+===== ttft_4B_O_r1 2026-11-03T13:08:28+08:00 ub=128 =====
+[phase1] ttft_4B_O_r1 rc=0 prompt=538t/84458ms/6.370tps decode=127r/75695ms/1.678tps ttft~85054ms peak=2215MiB
+----- ttft_4B_O_r1 rc=0 -----
+===== ttft_4B_O_r2 2026-11-03T13:11:33+08:00 ub=128 =====
+[phase1] ttft_4B_O_r2 rc=0 prompt=538t/85376ms/6.302tps decode=127r/75825ms/1.675tps ttft~85973ms peak=2215MiB
+----- ttft_4B_O_r2 rc=0 -----
+===== ttft_4B_B_r2 2026-11-03T13:14:39+08:00 ub=512 =====
+[phase1] ttft_4B_B_r2 rc=0 prompt=538t/106056ms/5.073tps decode=127r/75930ms/1.673tps ttft~106654ms peak=2283MiB
+----- ttft_4B_B_r2 rc=0 -----
+===== ttft_4B_B_r3 2026-11-03T13:18:06+08:00 ub=512 =====
+[phase1] ttft_4B_B_r3 rc=0 prompt=538t/104950ms/5.126tps decode=127r/75876ms/1.674tps ttft~105547ms peak=2283MiB
+----- ttft_4B_B_r3 rc=0 -----
+===== ttft_4B_O_r3 2026-11-03T13:21:33+08:00 ub=128 =====
+[phase1] ttft_4B_O_r3 rc=0 prompt=538t/84136ms/6.394tps decode=127r/75728ms/1.677tps ttft~84733ms peak=2215MiB
+----- ttft_4B_O_r3 rc=0 -----
+TTFT_DONE 2026-11-03T13:24:38+08:00

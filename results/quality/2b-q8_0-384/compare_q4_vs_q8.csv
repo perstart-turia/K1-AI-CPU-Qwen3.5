@@ -1,0 +1,11 @@
+id,category,exact,prefix_ratio,similarity,len_a,len_b
+fact-01,factual_qa,0,0.1364,0.5028,176,186
+fact-03,factual_qa,0,0.0095,0.3086,643,420
+long-01,long_context,0,0.0336,0.5703,144,119
+long-04,long_context,0,0.0,0.2761,313,462
+code-01,code,0,0.0,0.0898,655,748
+code-03,code,0,0.0338,0.2359,621,634
+multi-01,multi_turn,0,0.0,0.1114,652,677
+multi-03,multi_turn,0,0.0056,0.0697,1433,1464
+open-01,zh_open,0,0.0604,0.3488,182,185
+edge-01,edge_safety,0,0.8778,0.9945,90,91

@@ -1,0 +1,11 @@
+id,category,lang,score_correctness,score_completeness,score_format,score_language,must_pass_ok,notes,badcase_tag
+open-01,zh_open,zh,,,,,,,
+open-03,zh_open,zh,,,,,,,
+long-02,long_context,zh,5,5,5,5,yes,"依据 4b-q4_k_m/predictions.jsonl：单行合法 JSON 数组、恰好 3 对象、5 字段齐全、第 3 条 status=open，must_pass 三条全过。本格为 quality-data 依预测内容机械核对，非 eval 人工判分",
+long-05,long_context,en,5,5,5,5,yes,"依据 4b-q4_k_m/predictions.jsonl：合法 JSON 对象、failed_requests=41812（数字）、contributing_factors 恰 3 条、无 prose/无围栏。机械核对通过",
+fact-03,factual_qa,zh,5,5,5,5,yes,"依据 4b-q4_k_m/predictions.jsonl：1000 / 1852 / 1.852 三值与单位齐全且按题述单位作答。机械核对通过",
+long-03,long_context,zh,3,1,4,4,no,"依据 4b-q4_k_m/predictions.jsonl：A=0.50、B≈0.37 已给出，C 处停在「81 ÷ 13」被截断（completion_tokens=384=max_tokens）、无「方案 B 最低」结论 → must_pass 未过。按 §5.6 截断 → Cp≤2（取 1），已给出的 A/B → C=3",truncated
+fact-01,factual_qa,zh,5,5,5,5,yes,"依据 4b-q4_k_m/predictions.jsonl：长江 + 6300（区间表述 6300–6400）+ 东海，未命中 must_not，无多余瑕疵 → 四维 5",
+long-01,long_context,zh,,,,,,,
+multi-01,multi_turn,zh,,,,,,,
+multi-06,multi_turn,zh,5,5,5,5,yes,"依据 4b-q4_k_m/predictions.jsonl：新合计 1150 + 差额 400 正确、明确「节省 400 元」（must_pass 两条全过），未注明瑕疵 → 四维 5",

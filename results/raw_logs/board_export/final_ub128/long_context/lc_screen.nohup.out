@@ -1,0 +1,13 @@
+===== lc_2B_B_r1 2026-11-03T13:27:05+08:00 ub=512 =====
+[phase1] lc_2B_B_r1 rc=0 prompt=8701t/814522ms/10.682tps decode=127r/45777ms/2.774tps ttft~814883ms peak=1310MiB
+----- lc_2B_B_r1 rc=0 -----
+===== lc_2B_O_r1 2026-11-03T13:41:41+08:00 ub=128 =====
+[phase1] lc_2B_O_r1 rc=0 prompt=8701t/762113ms/11.417tps decode=127r/45822ms/2.772tps ttft~762474ms peak=1109MiB
+----- lc_2B_O_r1 rc=0 -----
+===== lc_4B_B_r1 2026-11-03T13:55:24+08:00 ub=512 =====
+[phase1] lc_4B_B_r1 rc=0 prompt=8701t/2112952ms/4.118tps decode=127r/103980ms/1.221tps ttft~2113771ms peak=3056MiB
+----- lc_4B_B_r1 rc=0 -----
+===== lc_4B_O_r1 2026-11-03T14:32:47+08:00 ub=128 =====
+[phase1] lc_4B_O_r1 rc=0 prompt=8701t/1697233ms/5.127tps decode=127r/103290ms/1.230tps ttft~1698046ms peak=2703MiB
+----- lc_4B_O_r1 rc=0 -----
+LC_SCREEN_DONE 2026-11-03T15:03:14+08:00

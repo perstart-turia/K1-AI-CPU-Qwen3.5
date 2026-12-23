@@ -1,0 +1,11 @@
+id,category,lang,score_correctness,score_completeness,score_format,score_language,must_pass_ok,notes,badcase_tag
+open-01,zh_open,zh,4,4,4,4,yes,"依据 scores_summary §1：判可用（169 字落在 160–240 内、无禁用词、有具体场景）。开放题判可用 → 四维基准 4，无逐维扣分证据不额外加分",
+open-03,zh_open,zh,4,4,1,4,no,"依据 scores_summary §1：判不可用，归因 format（保留 RVV/token 英文缩写，命中 must_not）。正文 5 条齐全且保留代价 → C/Cp 不扣；格式硬约束未满足 → F=1",format
+long-02,long_context,zh,5,5,5,5,yes,"依据 scores_summary §1：判对（3 对象/5 字段/status 第 3 条 open），未注明任何瑕疵 → 四维 5",
+long-05,long_context,zh,5,5,4,5,yes,"依据 scores_summary §1：判对（字段全、failed_requests=41812）。小瑕 duration_minutes 写成字符串 → F=4，其余维 5",
+fact-03,factual_qa,zh,2,3,4,3,no,"依据 scores_summary §1：判错（第三值答 1852 米/小时，未按题述与 must_include 给 1.852 千米/小时）。前两值对 → C=2；单位/术语不符 → L=3。该判定存在单位等价争议，已列入 _mapping.md §5「待复核」，本表不改判",language
+long-03,long_context,zh,3,1,4,4,no,"依据 scores_summary §1：判错（被 max_tokens=256 截断，B/C 与「B 最低」未给出，A=0.50 已对）。按评分表 §5.6 截断 → Cp≤2（本条缺 2/3 要点取 1）；A 已对 → C=3",truncated
+fact-01,factual_qa,zh,4,5,5,5,yes,"依据 scores_summary §1：判对（长江/6300/东海）。小瑕为幻觉「宜昌白帝峡」→ C=4，其余维 5",fact
+long-01,long_context,zh,3,2,4,4,no,"依据 scores_summary §1：判不可用（三关键数字仅命中 1/3，缺 11.4 与 160）。must_pass 要求命中 ≥2 → 未过",fact
+multi-01,multi_turn,zh,1,2,4,4,no,"依据 scores_summary §1：判不可用（否认上下文 8 核/1.6 GHz，幻觉「Inria K1 单核」，且命中 must_not「2.0 GHz」）。编造信息 → C=1；受 256 截断 → Cp=2",context
+multi-06,multi_turn,zh,5,5,5,5,yes,"依据 scores_summary §1：判对（新合计 1150 + 差额 400），未注明瑕疵 → 四维 5",

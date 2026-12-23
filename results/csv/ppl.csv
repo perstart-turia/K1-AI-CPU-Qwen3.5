@@ -1,0 +1,3 @@
+variant,ppl,method,n_chunks,rc,peak_mb,log
+ours-2B-Q4_0,15.3641,llama-perplexity -c 512,,0,2170.1,/root/k1llm/results/raw/ppl_ours-2B-Q4_0.log
+ours-4B-Q4_0,12.7338,llama-perplexity -c 512,,0,3526.1,/root/k1llm/results/raw/ppl_ours-4B-Q4_0.log

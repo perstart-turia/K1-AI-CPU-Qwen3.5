@@ -1,0 +1,7 @@
+model,prompt_tokens,t_s,t_s_sd,n_rep,peak_mb,oom_kill,rc,cmd
+ours-2B-Q4_0,512,13.4409,0.0215,3,937,0,0,"llama-bench -m models/gguf/ours-2B-Q4_0.gguf -p 512,1024,2048,4096 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G)"
+ours-2B-Q4_0,1024,13.2217,0.0111,3,937,0,0,"llama-bench -m models/gguf/ours-2B-Q4_0.gguf -p 512,1024,2048,4096 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G)"
+ours-2B-Q4_0,2048,12.9701,0.0069,3,937,0,0,"llama-bench -m models/gguf/ours-2B-Q4_0.gguf -p 512,1024,2048,4096 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G)"
+ours-2B-Q4_0,4096,12.4879,0.0097,3,937,0,0,"llama-bench -m models/gguf/ours-2B-Q4_0.gguf -p 512,1024,2048,4096 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G)"
+ours-4B-Q4_0,512,6.4244,0.0048,3,2162,0,0,"llama-bench -m models/gguf/ours-4B-Q4_0.gguf -p 512,2048 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G), 4B精简512_2048_板时取舍_口径不变"
+ours-4B-Q4_0,2048,6.0373,0.0012,3,2162,0,0,"llama-bench -m models/gguf/ours-4B-Q4_0.gguf -p 512,2048 -n 0 -t 4 -fa 0 -b 2048 -ub 128 -r 3 -o json (memcap=7G), 4B精简512_2048_板时取舍_口径不变"

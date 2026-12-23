@@ -1,0 +1,9 @@
+ts,label,model,ctx,peak_mb,oom_kill,memcap,rc,source_log
+2026-11-05T19:36:01+08:00,ctx-c4096,ours-2B-Q4_0.gguf,4096,918,0,7G,0,-c 4096, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:36:16+08:00,ctx-c8192,ours-2B-Q4_0.gguf,8192,965,0,7G,0,-c 8192, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:36:31+08:00,ctx-c16384,ours-2B-Q4_0.gguf,16384,1063,0,7G,0,-c 16384, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:36:46+08:00,ctx-c32768,ours-2B-Q4_0.gguf,32768,1256,0,7G,0,-c 32768, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:37:13+08:00,ctx-c4096,ours-4B-Q4_0.gguf,4096,2215,0,7G,0,-c 4096, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:37:39+08:00,ctx-c8192,ours-4B-Q4_0.gguf,8192,2347,0,7G,0,-c 8192, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:38:06+08:00,ctx-c16384,ours-4B-Q4_0.gguf,16384,2602,0,7G,0,-c 16384, prompt=~4tok, -t 4, llama-completion
+2026-11-05T19:38:33+08:00,ctx-c32768,ours-4B-Q4_0.gguf,32768,3118,0,7G,0,-c 32768, prompt=~4tok, -t 4, llama-completion

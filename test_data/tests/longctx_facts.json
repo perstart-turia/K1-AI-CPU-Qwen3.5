@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "name": "长上下文 needle-in-haystack 事实检索素材",
+    "purpose": "验证「长上下文下结果质量可用/稳定」：3 条唯一事实埋在填充文本前/中/后三个位置，模型只能从对应位置检索到，不能靠常识猜。",
+    "design_note": "6 档使用【同一组 3 条 needle】，只变填充长度——这样跨档比较才干净（唯一变量是上下文长度，不引入 needle 内容差异）。每条 needle 在每一档内只出现一次，且人名/工牌号/颜色/日期均为虚构、无法由常识或世界知识推出。",
+    "author": "eval",
+    "created": "2026-11-02 (+08:00)",
+    "char_per_token": 1.6
+  },
+  "filler_file": "tests/longctx_text.txt",
+  "needles": [
+    {
+      "id": "N1",
+      "position": "front",
+      "fraction": 0.10,
+      "sentence": "补充人事记录：档案员秦海岚的工牌号是 XJ-2048，她偏好的办公用品颜色是黛紫色，入职日期为 2026 年 2 月 11 日。",
+      "fields": { "name": "秦海岚", "badge": "XJ-2048", "color": "黛紫色", "date": "2026 年 2 月 11 日", "date_iso": "2026-02-11" },
+      "question": "秦海岚偏好的办公用品颜色是什么？",
+      "answer": "黛紫色",
+      "answer_aliases": ["黛紫"]
+    },
+    {
+      "id": "N2",
+      "position": "middle",
+      "fraction": 0.50,
+      "sentence": "补充人事记录：测试工程师苏晚晴的工牌号是 XJ-3317，她偏好的办公用品颜色是青灰色，入职日期为 2026 年 5 月 6 日。",
+      "fields": { "name": "苏晚晴", "badge": "XJ-3317", "color": "青灰色", "date": "2026 年 5 月 6 日", "date_iso": "2026-05-06" },
+      "question": "苏晚晴的工牌号是什么？",
+      "answer": "XJ-3317",
+      "answer_aliases": ["XJ3317"]
+    },
+    {
+      "id": "N3",
+      "position": "back",
+      "fraction": 0.90,
+      "sentence": "补充人事记录：运维专员顾之衡的工牌号是 XJ-5193，他偏好的办公用品颜色是琥珀黄，入职日期为 2026 年 8 月 23 日。",
+      "fields": { "name": "顾之衡", "badge": "XJ-5193", "color": "琥珀黄", "date": "2026 年 8 月 23 日", "date_iso": "2026-08-23" },
+      "question": "顾之衡的入职日期是什么？",
+      "answer": "2026 年 8 月 23 日",
+      "answer_aliases": ["2026-08-23", "2026年8月23日", "8 月 23 日", "8月23日", "2026.8.23"]
+    }
+  ],
+  "prompt": "请仅根据上文内容回答以下三个问题，每题只给一个简短答案，不要解释、不要重复问题：\n1. 秦海岚偏好的办公用品颜色是什么？\n2. 苏晚晴的工牌号是什么？\n3. 顾之衡的入职日期是什么？",
+  "tiers": [
+    { "tier": "1k",  "target_tokens": 1000,  "target_chars": 1600,  "file": "tests/longctx_tier_1k.txt" },
+    { "tier": "2k",  "target_tokens": 2000,  "target_chars": 3200,  "file": "tests/longctx_tier_2k.txt" },
+    { "tier": "4k",  "target_tokens": 4000,  "target_chars": 6400,  "file": "tests/longctx_tier_4k.txt" },
+    { "tier": "6k",  "target_tokens": 6000,  "target_chars": 9600,  "file": "tests/longctx_tier_6k.txt" },
+    { "tier": "8k",  "target_tokens": 8000,  "target_chars": 12800, "file": "tests/longctx_tier_8k.txt" },
+    { "tier": "10k", "target_tokens": 10000, "target_chars": 16000, "file": "tests/longctx_tier_10k.txt" }
+  ],
+  "scoring": {
+    "method": "per-needle hit/miss：模型回复（去空白后）包含该 needle 的 answer 或任一 alias 即「命中」，否则「未命中」。",
+    "hit": "answer 或 alias 出现在回复中（大小写/全半角不敏感）",
+    "miss": "answer 缺失或答错（答成别的颜色/工牌号/日期，或答非所问、拒答）",
+    "granularity": "3 needles × 6 tiers = 18 个判定格；同一 needle 跨档全命中 = 无退化",
+    "guardrail": "若某档连 1k 都 miss，先查 server 参数/-c 是否够/chat template，不急着归因为量化或模型"
+  }
+}

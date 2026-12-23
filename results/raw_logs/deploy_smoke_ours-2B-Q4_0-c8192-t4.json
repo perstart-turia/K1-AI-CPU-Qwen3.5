@@ -1,0 +1,23 @@
+{
+  "ts": "2026-11-02T16:57:35",
+  "prompt": "用一句话解释 RISC-V 是什么，然后列出它的两个优点。",
+  "latency_s": 10.563,
+  "content": "RISC-V 是一种由国际开源社区主导的、完全开源的指令集架构，旨在提供高性能、低功耗且易于定制的软件生态。\n\n它的",
+  "finish_reason": "length",
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 27,
+    "total_tokens": 59,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "timings": {
+    "prompt_n": 27,
+    "prompt_ms": 1441.731,
+    "prompt_per_second": 18.72748799880144,
+    "predicted_n": 32,
+    "predicted_ms": 8772.638,
+    "predicted_per_second": 3.647705513438489
+  }
+}

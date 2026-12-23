@@ -1,0 +1,52 @@
+<think>
+Thinking Process:
+
+1.  **Analyze the Request:**
+
+
+
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.016.531 I main: llama backend init
+0.00.016.595 I main: load the model and apply lora adapter, if any
+0.00.016.651 I common_init_result: fitting params to device memory ...
+0.00.016.655 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.183.252 I common_params_fit_impl: projected to use 960 MiB of host memory vs. 15887 MiB of total host memory
+0.11.838.868 W llama_context: n_ctx_seq (4096) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.11.997.803 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.420.772 I main: llama threadpool init, n_threads = 4
+0.12.420.901 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.421.770 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.421.792 I 
+0.12.422.044 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.422.061 I 
+0.12.433.432 I sampler seed: 42
+0.12.433.516 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.433.706 I sampler chain: logits -> logit-bias -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.433.722 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 16, n_keep = 0
+0.12.433.725 I 
+0.58.661.103 I common_perf_print:    sampling time =      51.42 ms
+0.58.661.356 I common_perf_print:    samplers time =      32.17 ms /   554 tokens
+0.58.661.589 I common_perf_print:        load time =    7356.90 ms
+0.58.661.807 I common_perf_print: prompt eval time =   41910.65 ms /   538 tokens (   77.90 ms per token,    12.84 tokens per second)
+0.58.662.018 I common_perf_print:        eval time =    4261.48 ms /    15 runs   (  284.10 ms per token,     3.52 tokens per second)
+0.58.662.233 I common_perf_print:       total time =   46240.83 ms /   553 tokens
+0.58.662.445 I common_perf_print: unaccounted time =      17.28 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+0.58.662.649 I common_perf_print:    graphs reused =         14
+memcap: peak=965.4 MiB oom_kill=0 rc=0

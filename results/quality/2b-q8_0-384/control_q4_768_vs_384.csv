@@ -1,0 +1,12 @@
+id,category,exact,prefix_ratio,similarity,len_a,len_b
+long-03,long_context,0,1.0,0.7671,982,611
+code-01,code,0,1.0,0.7406,1272,748
+code-02,code,0,1.0,0.9648,1440,1342
+code-03,code,0,1.0,0.6404,1346,634
+code-04,code,0,1.0,0.9415,1809,1609
+code-05,code,0,1.0,0.6998,2469,1329
+multi-01,multi_turn,0,0.0089,0.08,1297,677
+multi-02,multi_turn,0,0.069,0.2411,1260,623
+multi-03,multi_turn,0,0.0109,0.2231,2230,1464
+multi-05,multi_turn,0,0.0735,0.1779,1121,599
+edge-03,edge_safety,0,1.0,0.6758,1350,689

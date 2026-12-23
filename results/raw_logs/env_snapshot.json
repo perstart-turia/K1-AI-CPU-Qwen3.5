@@ -1,0 +1,12 @@
+{
+  "env": {
+    "model": "spacemit k1-x som board",
+    "kernel": "6.6.63-cloud",
+    "governor": "performance",
+    "max_freq": "1600000",
+    "mem_total_kb": "16268328",
+    "swap_kb": "0"
+  },
+  "build": "llama.cpp-tools-spacemit=0.1.1-bpo1+6",
+  "binary": "/usr/bin/llama-bench"
+}

@@ -1,0 +1,56 @@
+=== FINAL_CHAIN_BEGIN 2026-11-03T15:06:27+08:00 ===
+--- confirm 2026-11-03T15:06:27+08:00 ---
+===== lc_2B_O_r2 2026-11-03T15:06:27+08:00 ub=128 =====
+[phase1] lc_2B_O_r2 rc=0 prompt=8701t/756423ms/11.503tps decode=127r/45613ms/2.784tps ttft~756782ms peak=1109MiB
+----- lc_2B_O_r2 rc=0 -----
+===== lc_2B_B_r2 2026-11-03T15:20:04+08:00 ub=512 =====
+[phase1] lc_2B_B_r2 rc=0 prompt=8701t/812843ms/10.704tps decode=127r/45555ms/2.788tps ttft~813202ms peak=1310MiB
+----- lc_2B_B_r2 rc=0 -----
+===== lc_2B_B_r3 2026-11-03T15:34:38+08:00 ub=512 =====
+[phase1] lc_2B_B_r3 rc=0 prompt=8701t/813495ms/10.696tps decode=127r/45630ms/2.783tps ttft~813855ms peak=1310MiB
+----- lc_2B_B_r3 rc=0 -----
+===== lc_2B_O_r3 2026-11-03T15:49:12+08:00 ub=128 =====
+[phase1] lc_2B_O_r3 rc=0 prompt=8701t/757965ms/11.479tps decode=127r/45522ms/2.790tps ttft~758324ms peak=1109MiB
+----- lc_2B_O_r3 rc=0 -----
+===== lc_4B_O_r2 2026-11-03T16:02:51+08:00 ub=128 =====
+[phase1] lc_4B_O_r2 rc=0 prompt=8701t/1697252ms/5.127tps decode=127r/103158ms/1.231tps ttft~1698064ms peak=2703MiB
+----- lc_4B_O_r2 rc=0 -----
+===== lc_4B_B_r2 2026-11-03T16:33:17+08:00 ub=512 =====
+[phase1] lc_4B_B_r2 rc=0 prompt=8701t/2090646ms/4.162tps decode=127r/103219ms/1.230tps ttft~2091459ms peak=3056MiB
+----- lc_4B_B_r2 rc=0 -----
+===== lc_4B_B_r3 2026-11-03T17:10:17+08:00 ub=512 =====
+[phase1] lc_4B_B_r3 rc=0 prompt=8701t/2112916ms/4.118tps decode=127r/103379ms/1.228tps ttft~2113730ms peak=3056MiB
+----- lc_4B_B_r3 rc=0 -----
+===== lc_4B_O_r3 2026-11-03T17:47:40+08:00 ub=128 =====
+[phase1] lc_4B_O_r3 rc=0 prompt=8701t/1698140ms/5.124tps decode=127r/102930ms/1.234tps ttft~1698950ms peak=2703MiB
+----- lc_4B_O_r3 rc=0 -----
+LC_CONFIRM_DONE 2026-11-03T18:18:07+08:00
+--- quality 2026-11-03T18:18:07+08:00 ---
+===== lcq_2B_B 2026-11-03T18:18:07+08:00 ub=512 =====
+[phase1] lcq_2B_B rc=0 prompt=8701t/811326ms/10.724tps decode=38r/13742ms/2.765tps ttft~811688ms peak=1310MiB
+----- lcq_2B_B rc=0 -----
+===== lcq_2B_O 2026-11-03T18:32:07+08:00 ub=128 =====
+[phase1] lcq_2B_O rc=0 prompt=8701t/756526ms/11.501tps decode=38r/13654ms/2.783tps ttft~756885ms peak=1108MiB
+----- lcq_2B_O rc=0 -----
+===== lcq_4B_B 2026-11-03T18:45:12+08:00 ub=512 =====
+[phase1] lcq_4B_B rc=0 prompt=8701t/2117581ms/4.109tps decode=38r/30898ms/1.230tps ttft~2118394ms peak=3056MiB
+----- lcq_4B_B rc=0 -----
+===== lcq_4B_O 2026-11-03T19:21:26+08:00 ub=128 =====
+[phase1] lcq_4B_O rc=0 prompt=8701t/1684630ms/5.165tps decode=38r/30774ms/1.235tps ttft~1685440ms peak=2703MiB
+----- lcq_4B_O rc=0 -----
+LC_QUALITY_DONE 2026-11-03T19:50:27+08:00
+--- sustain 2026-11-03T19:50:27+08:00 ---
+===== sustain_2B_B 2026-11-03T19:50:27+08:00 ub=512 =====
+[phase1] sustain_2B_B rc=0 prompt=926t/74380ms/12.450tps decode=1023r/298571ms/3.426tps ttft~74671ms peak=967MiB
+----- sustain_2B_B rc=0 -----
+===== sustain_2B_O 2026-11-03T19:56:58+08:00 ub=128 =====
+[phase1] sustain_2B_O rc=0 prompt=926t/69344ms/13.354tps decode=1023r/298983ms/3.422tps ttft~69636ms peak=918MiB
+----- sustain_2B_O rc=0 -----
+===== sustain_4B_O 2026-11-03T20:03:24+08:00 ub=128 =====
+[phase1] sustain_4B_O rc=0 prompt=926t/147379ms/6.283tps decode=1023r/630786ms/1.622tps ttft~147996ms peak=2220MiB
+----- sustain_4B_O rc=0 -----
+===== sustain_4B_B 2026-11-03T20:16:51+08:00 ub=512 =====
+[phase1] sustain_4B_B rc=0 prompt=926t/188836ms/4.904tps decode=1023r/632633ms/1.617tps ttft~189454ms peak=2296MiB
+----- sustain_4B_B rc=0 -----
+SUSTAIN_DONE 2026-11-03T20:31:00+08:00
+=== FINAL_CHAIN_DONE 2026-11-03T20:31:00+08:00 ===

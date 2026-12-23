@@ -1,0 +1,148 @@
+diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
+index ffbcba366..c2634a8e3 100644
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -2117,6 +2117,8 @@ enum ggml_status ggml_backend_sched_graph_compute(ggml_backend_sched_t sched, st
+ 
+ enum ggml_status ggml_backend_sched_graph_compute_async(ggml_backend_sched_t sched, struct ggml_cgraph * graph) {
+     GGML_ASSERT(sched);
++    const int64_t prof_t0 = ggml_time_us();
++
+     if (!sched->is_reset && !sched->is_alloc) {
+         ggml_backend_sched_reset(sched);
+     }
+@@ -2127,7 +2129,13 @@ enum ggml_status ggml_backend_sched_graph_compute_async(ggml_backend_sched_t sch
+         }
+     }
+ 
+-    return ggml_backend_sched_compute_splits(sched);
++    const int64_t prof_t1 = ggml_time_us();
++    const enum ggml_status prof_st = ggml_backend_sched_compute_splits(sched);
++    if (getenv("GGML_SPACEMIT_PROF") != NULL) {
++        fprintf(stderr, "PROF_SCHED split_alloc_us=%lld compute_us=%lld splits=%d\n",
++                (long long) (prof_t1 - prof_t0), (long long) (ggml_time_us() - prof_t1), sched->n_splits);
++    }
++    return prof_st;
+ }
+ 
+ void ggml_backend_sched_synchronize(ggml_backend_sched_t sched) {
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index ab82e3d6c..c66e90c08 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -55,6 +55,24 @@
+ #    include "spacemit/ime.h"
+ #endif
+ 
++// ===== WP1 profiling instrumentation (scratch build only, env GGML_SPACEMIT_PROF=1) =====
++static int      g_prof_enabled = -1;
++static uint64_t g_prof_op_us[GGML_OP_COUNT];
++static uint64_t g_prof_op_n [GGML_OP_COUNT];
++static int64_t  ggml_prof_now_us(void) {
++    struct timespec ts;
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (int64_t) ts.tv_sec * 1000000LL + (int64_t) ts.tv_nsec / 1000;
++}
++static inline int ggml_prof_on(void) {
++    if (g_prof_enabled < 0) {
++        const char * e = getenv("GGML_SPACEMIT_PROF");
++        g_prof_enabled = (e != NULL && e[0] != '\0' && e[0] != '0') ? 1 : 0;
++    }
++    return g_prof_enabled;
++}
++// ===== end WP1 instrumentation =====
++
+ // Note: once we move threading into a separate C++ file
+ // will use std::hardware_destructive_interference_size instead of hardcoding it here
+ // and we'll use C++ attribute syntax.
+@@ -3138,6 +3156,7 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+             continue;
+         }
+ 
++        const int64_t prof_t0 = (state->ith == 0 && ggml_prof_on()) ? ggml_prof_now_us() : 0;
+         // TODO: move fused-op detection into ggml_graph_plan so fusion decisions are made once at planning time
+         // Try fused ops, fall back to normal compute
+         const int n_fused = ggml_cpu_try_fuse_ops(cgraph, node_n, &params, cplan);
+@@ -3146,6 +3165,10 @@ static thread_ret_t ggml_graph_compute_thread(void * data) {
+         } else {
+             ggml_compute_forward(&params, node);
+         }
++        if (prof_t0 != 0) {
++            g_prof_op_us[node->op] += (uint64_t) (ggml_prof_now_us() - prof_t0);
++            g_prof_op_n [node->op] += 1;
++        }
+ 
+         if (state->ith == 0 && cplan->abort_callback &&
+                 cplan->abort_callback(cplan->abort_callback_data)) {
+@@ -3456,6 +3479,23 @@ enum ggml_status ggml_graph_compute(struct ggml_cgraph * cgraph, struct ggml_cpl
+     // don't leave affinity set on the main thread
+     clear_numa_thread_affinity();
+ 
++    if (ggml_prof_on()) {
++        uint64_t prof_tot = 0;
++        for (int i = 0; i < GGML_OP_COUNT; i++) {
++            prof_tot += g_prof_op_us[i];
++        }
++        fprintf(stderr, "PROF_GRAPH n_nodes=%d total_us=%" PRIu64 "\n", cgraph->n_nodes, prof_tot);
++        for (int i = 0; i < GGML_OP_COUNT; i++) {
++            if (g_prof_op_n[i] == 0) {
++                continue;
++            }
++            fprintf(stderr, "PROF_OP op=%s us=%" PRIu64 " n=%" PRIu64 "\n",
++                    ggml_op_name((enum ggml_op) i), g_prof_op_us[i], g_prof_op_n[i]);
++            g_prof_op_us[i] = 0;
++            g_prof_op_n [i] = 0;
++        }
++    }
++
+     enum ggml_status ret = threadpool->ec;
+ 
+     if (disposable_threadpool) {
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 9ee64b566..8fab3217e 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -1518,6 +1518,8 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+     // in order to correctly reuse a graph, it's full topology has to be uniquely determined by these parameters
+     const auto gparams = graph_params(res, ubatch, mctx, gtype);
+ 
++    const int64_t prof_t_build0 = ggml_time_us();
++    bool          prof_reused    = false;
+     if (!graph_reuse_disable && gf_res_prev_active == res && res->can_reuse(gparams)) {
+         //LLAMA_LOG_DEBUG("%s: reusing previous graph\n", __func__);
+ 
+@@ -1529,6 +1531,7 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         }
+ 
+         n_reused++;
++        prof_reused = true;
+     } else {
+         gf_res_prev_active = nullptr;
+         res->reset();
+@@ -1557,6 +1560,8 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         gf_res_prev_active = res;
+     }
+ 
++    const int64_t prof_t_build1 = ggml_time_us();
++
+     // set the input data for the input tensors
+     {
+         //const auto t_start_us = ggml_time_us();
+@@ -1567,7 +1572,17 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         //LLAMA_LOG_INFO("graph set inputs time: %.3f ms\n", (ggml_time_us() - t_start_us)/1000.0);
+     }
+ 
++    const int64_t prof_t_setin1 = ggml_time_us();
+     const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
++    if (getenv("GGML_SPACEMIT_PROF") != NULL) {
++        const int64_t prof_t_end = ggml_time_us();
++        fprintf(stderr,
++                "PROF_UB n_tokens=%d reused=%d build_us=%lld setin_us=%lld compute_us=%lld\n",
++                (int) ubatch.n_tokens, prof_reused ? 1 : 0,
++                (long long) (prof_t_build1 - prof_t_build0),
++                (long long) (prof_t_setin1 - prof_t_build1),
++                (long long) (prof_t_end - prof_t_setin1));
++    }
+     if (status != GGML_STATUS_SUCCESS) {
+         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
+         ret = status;

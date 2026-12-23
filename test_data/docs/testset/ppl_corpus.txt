@@ -1,0 +1,59 @@
+<!-- 由 docs/testset/build_ppl_corpus.py 从 prompts.jsonl 的 long-01..long-06 正文自动拼接生成，请勿手工编辑。用途：llama-perplexity -f docs/testset/ppl_corpus.txt -c 2048 -->
+【星野单车 2024 年第三季度运营简报（内部稿）】
+本季度公司在杭州主城区投放车辆共 3.2 万辆，较上季度减少 2000 辆，主要原因是把 1500 辆老旧车型调拨至绍兴新开城区。日均骑行量 11.4 万次，环比增长 8.6%；其中 7 月因连续高温出现 4.2% 的环比下滑，8 月与 9 月分别回升 12.1% 和 15.3%。单车日均周转 3.6 次，高于行业均值 2.9 次。
+运维方面，本季度共处理故障工单 4260 单，其中刹车失灵 812 单、车锁离线 1934 单、轮胎破损 1104 单，工单平均闭环时长由 5.8 小时缩短至 4.1 小时。因电池老化报废助力车 260 辆。
+财务方面，本季度营收 2140 万元，其中骑行收入 1790 万元、广告与联名收入 350 万元；成本合计 1980 万元，实现运营利润 160 万元，为近六个季度首次转正。公司计划第四季度在杭州新增 3000 辆车，并试点夜间调度补贴。
+
+【K1 边缘节点巡检记录 · 2026-03-11】
+记录一：节点 k1-edge-03，09:20 发现 eMMC 写入报错，重试后恢复，由张伟处理，状态已关闭。
+记录二：节点 k1-edge-07，同日 14:05 风扇转速异常降至 0 rpm，更换风扇后恢复，由李娜处理，状态已关闭。
+记录三：节点 k1-edge-11，16:40 温度达 92℃ 触发降频，尚未更换散热片，由王强跟进，状态未关闭。
+补充说明：k1-edge-07 当天还出现一次持续 3 分钟的网络中断，判断为上游交换机重启导致，不计入本次故障统计。
+
+【三种储能方案的年度成本对比（某园区内部评估稿）】
+方案 A 锂电池：初始投资 480 万元，设计寿命 10 年，年运维 12 万元，年放电量 120 万 kWh。
+方案 B 液流电池：初始投资 720 万元，设计寿命 20 年，年运维 20 万元，年放电量 150 万 kWh。
+方案 C 钠离子电池：初始投资 520 万元，设计寿命 8 年，年运维 16 万元，年放电量 130 万 kWh。
+评估口径：度电成本 = （初始投资 ÷ 设计寿命 + 年运维）÷ 年放电量，不考虑折现与残值。
+评估组提醒：方案 B 的寿命是方案 A 的两倍，若按 20 年同口径比较，方案 A 需要考虑第二次投资，
+本稿未做该项处理，因此 B 的优势中有部分来自寿命口径差异。
+
+Meridian Labs today announced general availability of Harbor 3.0, an on-device inference runtime for
+64-bit RISC-V application processors. Harbor 3.0 replaces the experimental scheduler used in the 2.x series with a
+fixed-cost block scheduler, which the company says cuts end-to-end first-token latency by 38 percent on a four-core
+1.6 GHz board when the prompt is 512 tokens long. Decode throughput on the same board improved from 9.1 to 12.4
+tokens per second for a 2-billion-parameter model quantized to 4 bits.
+The release also adds 4-bit and 8-bit KV cache options, chunked prefill with a configurable chunk size, and a
+prefix-cache mode intended for multi-turn chat. Meridian notes that the 4-bit KV cache path is still experimental and
+should not be used for prompts longer than 8K tokens: memory savings are about 2.4x relative to FP16 at the same
+sequence length, but a small drop in answer quality has been observed on long-form summarization.
+Harbor 3.0 ships as source and as a prebuilt package for Bianbu 2.3; the runtime is Apache-2.0 licensed and the
+benchmark scripts behind the numbers above are published in the same repository. Meridian says the 16-bit path
+remains the default and that users on 8 GB boards should keep the default unless they have measured memory pressure
+themselves. A long-context performance report is promised for next month.
+
+Incident postmortem, ticket INF-2291. On 2026-02-04 the recommendation service on cluster east-2
+returned HTTP 503 for 23 minutes, from 13:07 to 13:30 UTC. The trigger was a configuration rollout that raised the
+connection pool size from 200 to 2000; the database proxy accepted the new setting, but the downstream primary hit its
+file-descriptor limit and began refusing connections. Detection came from the synthetic probe, which fired at 13:09,
+two minutes after the first failed request. Mitigation was a rollback of the configuration, executed by the on-call
+engineer Priya Raman at 13:26, with full recovery at 13:30. No data was lost. In total 41,812 requests failed, which is
+0.7 percent of the traffic in that window. Contributing factors: (a) configuration changes were not covered by the
+canary process, (b) the proxy has no built-in cap on pool size, and (c) the runbook for file-descriptor exhaustion was
+out of date. During the incident the p99 latency for the small share of traffic that still succeeded rose from 45 ms to
+1.9 s, and client SDKs began opening new connections instead of reusing pooled ones, which added further load to the
+proxy. Support received 37 user reports, all of them in the first six minutes of the outage; none arrived after the
+rollback started. Action items are tracked separately and are not part of this document.
+
+Budget memo, draft 3, prepared by the infrastructure group. The memory upgrade program for the K1 test
+fleet is approved at a total of 640,000 CNY. Of this, 380,000 CNY is for 32 GB modules, 150,000 CNY for carrier
+boards, and 90,000 CNY for installation labor, leaving a contingency of 20,000 CNY. The memo later states that the
+contingency is 30,000 CNY and that the module budget was reduced to 370,000 CNY after a supplier discount.
+Installation is scheduled to begin on 2026-05-11 and to complete on 2026-05-30, a window of 15 working days. One
+sentence says the work must finish before the fleet freeze on 2026-05-22 in order to be included in the June benchmark
+run; another says the freeze starts on 2026-05-29. Procurement confirms that the 32 GB modules are in stock and can
+ship within 5 business days, while the carrier boards require a 4-week lead time, which the schedule does not appear
+to account for. The memo recommends approving draft 3 as-is and notes that any change to the total must be
+re-approved by the finance committee. Draft 3 was circulated on 2026-04-18 and reviewed by the platform team and by
+procurement; the finance committee is next scheduled to meet on 2026-04-24, and the memo asks that approval be
+recorded before that meeting so that purchase orders can be issued in the same week.

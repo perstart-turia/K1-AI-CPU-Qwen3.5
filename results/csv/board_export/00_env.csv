@@ -1,0 +1,12 @@
+timestamp,2026-10-19T16:38:46+08:00
+model,spacemit k1-x som board
+kernel,6.6.63-cloud
+os,Bianbu 2.3
+vendor_pkg,0.1.1-bpo1+6
+llama_md5,548ff7139fb01b0385415aff115979eb
+libggml_md5,8071f832157da5bae70a29e7f25fc2b4
+nproc,8
+governor,performance
+max_freq,1600000
+mem_total,16268328
+swap,0

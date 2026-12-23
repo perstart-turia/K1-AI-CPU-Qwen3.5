@@ -1,0 +1,18 @@
+# 转换依赖（llama.cpp tools/convert_hf_to_gguf.py 所需）
+#
+# 版本证据（只写有日志依据的版本，其余不编造）：
+#   torch==2.14.1+cpu  —— tools/pip_torch4.log：「Successfully installed torch-2.14.1+cpu」
+#                         （该记录来自 x86/Windows 转换机；riscv64 上 PyPI 无 torch 轮子，
+#                           按 scripts/convert/convert_pipeline.sh 的说明在 x86 上跑 --stages convert）
+#   numpy              —— tools/convert_2b.log 里仅出现运行期告警「NumPy 2.4.6」，
+#                         且伴随 NumPy 1.x/2.x ABI 告警，不作为固定版本推荐，故只列包名。
+# 其余包在现有日志（tools/pip_deps.log、tools/pip_dl.log、tools/pip_rest.log）中
+# 没有版本记录，一律只写包名、未固定版本。准确版本以上游 llama.cpp 的
+# requirements/requirements-convert_hf_to_gguf.txt 为准。
+
+torch==2.14.1+cpu
+numpy
+sentencepiece
+transformers
+safetensors
+gguf

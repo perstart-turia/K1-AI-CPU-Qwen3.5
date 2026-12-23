@@ -1,0 +1,11 @@
+id,category,lang,score_correctness,score_completeness,score_format,score_language,must_pass_ok,notes,badcase_tag
+open-01,zh_open,zh,,,,,,,
+open-03,zh_open,zh,,,,,,,
+long-02,long_context,zh,5,5,5,5,yes,"依据 4b-q4_0/predictions.jsonl：合法 JSON 数组、恰好 3 对象、5 字段齐全、第 3 条 status=open，must_pass 三条全过。本格为 quality-data 依预测内容机械核对，非 eval 人工判分",
+long-05,long_context,en,5,5,5,5,yes,"依据 4b-q4_0/predictions.jsonl：合法 JSON 对象、failed_requests=41812（数字）、contributing_factors 恰 3 条、无 prose/无围栏。机械核对通过",
+fact-03,factual_qa,zh,5,5,5,5,yes,"依据 4b-q4_0/predictions.jsonl：1000 / 1852 / 1.852 三值与单位齐全且按题述单位作答（1 节=1.852 千米/小时）。机械核对通过",
+long-03,long_context,zh,3,1,4,4,no,"依据 4b-q4_0/predictions.jsonl：A=0.50、B≈0.37 已给出，C 值在 completion_tokens=384（=max_tokens）处被截断、且无「方案 B 最低」结论 → must_pass 未过。按评分表 §5.6 截断 → Cp≤2（缺 2/3 要点取 1），已给出的 A/B → C=3",truncated
+fact-01,factual_qa,zh,4,5,5,5,yes,"依据 4b-q4_0/predictions.jsonl：长江 + 6300 + 东海，未命中 must_not。小瑕：并列提及「6280 公里」（不在 6300–6400 参考区间）→ C=4",fact
+long-01,long_context,zh,,,,,,,
+multi-01,multi_turn,zh,,,,,,,
+multi-06,multi_turn,zh,5,5,4,5,yes,"依据 4b-q4_0/predictions.jsonl：新合计 1150 + 差额 400 正确、未按旧口径 1550 收尾（must_pass 两条全过）。末尾附「💡额外小建议」属多嘴解释 → F=4",

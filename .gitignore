@@ -1,0 +1,37 @@
+# Model weights and large binary artifacts
+models/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local Python / Conda environments & caches
+.venv/
+.conda/
+.pylibs/
+.cache/
+.tmp_pip/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime logs & temporary outputs
+/logs/
+*.tmp
+
+# Secrets & SSH keys
+*.pem
+*.key
+*_rsa
+*_rsa.pub
+board_k1*
+board_key*
+.env
+.env.local
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

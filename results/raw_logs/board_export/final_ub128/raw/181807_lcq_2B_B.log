@@ -1,0 +1,55 @@
+<think>
+
+</think>
+
+1. 黛紫色
+2. XJ-3317
+3. 2026 年 8 月 23 日 [end of text]
+
+
+
+CPU_RISCV64_SPACEMIT: tcm is available, blk_size: 131072, blk_num: 4, is_fake_tcm: 0
+CPU_RISCV64_SPACEMIT: num_cores: 8, num_perfer_cores: 4, perfer_core_arch_id: a03c, exclude_main_thread: 0, use_ime1: 1, use_ime2: 0, mem_backend: HPAGE, cpu_mask: f, aicpu_id_offset: 0
+CPU_RISCV64_SPACEMIT: alloc_chunk: open(/dev/tcm_sync_mem) failed, errno=2
+CPU_RISCV64_SPACEMIT: failed to allocate init_barrier from shared mem, falling back to heap
+0.00.017.966 I main: llama backend init
+0.00.018.049 I main: load the model and apply lora adapter, if any
+0.00.018.133 I common_init_result: fitting params to device memory ...
+0.00.018.137 I common_init_result: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+0.04.224.898 I common_params_fit_impl: projected to use 1104 MiB of host memory vs. 15887 MiB of total host memory
+0.11.838.800 W llama_context: n_ctx_seq (16384) < n_ctx_train (262144) -- the full capacity of the model will not be utilized
+0.12.154.710 W common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+0.12.588.419 I main: llama threadpool init, n_threads = 4
+0.12.588.545 W *** User-specified prompt will pre-start conversation, did you mean to set --system-prompt (-sys) instead?
+0.12.589.503 I main: chat template example:
+<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+
+0.12.589.526 I 
+0.12.589.781 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : RISCV_V = 1 | RVV_VLEN = 32 | LLAMAFILE = 1 | OPENMP = 1 | 
+0.12.589.799 I 
+0.12.773.728 I sampler seed: 42
+0.12.773.878 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.100, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 1, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.12.774.063 I sampler chain: logits -> penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> temp-ext -> dist 
+0.12.774.071 I generate: n_ctx = 16384, n_batch = 2048, n_predict = 128, n_keep = 0
+0.12.774.074 I 
+13.58.143.628 I common_perf_print:    sampling time =     300.75 ms
+13.58.143.646 I common_perf_print:    samplers time =     253.41 ms /  8740 tokens
+13.58.143.668 I common_perf_print:        load time =    7486.23 ms
+13.58.143.679 I common_perf_print: prompt eval time =  811326.22 ms /  8701 tokens (   93.25 ms per token,    10.72 tokens per second)
+13.58.143.686 I common_perf_print:        eval time =   13741.93 ms /    38 runs   (  361.63 ms per token,     2.77 tokens per second)
+13.58.143.690 I common_perf_print:       total time =  825555.26 ms /  8739 tokens
+13.58.143.696 I common_perf_print: unaccounted time =     186.36 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+13.58.143.698 I common_perf_print:    graphs reused =         36
+memcap: peak=1310.7 MiB oom_kill=0 rc=0

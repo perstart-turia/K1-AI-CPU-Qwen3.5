@@ -1,0 +1,11 @@
+id,category,lang,score_correctness,score_completeness,score_format,score_language,must_pass_ok,notes,badcase_tag
+open-01,zh_open,zh,4,4,1,4,no,"依据 scores_summary §1：判不可用，归因 format（280 字超 240 上限）。字数越界属格式硬约束 → F=1；内容正确 → C/Cp 不扣",format
+open-03,zh_open,zh,4,4,1,4,no,"依据 scores_summary §1：判不可用，归因 format（保留 KV/Attention 英文缩写，命中 must_not）。5 条齐全且保留代价 → C/Cp 不扣；格式硬约束未满足 → F=1",format
+long-02,long_context,zh,5,5,5,5,yes,"依据 scores_summary §1：判对（同 q4_0：3 对象/5 字段/第 3 条 open），未注明瑕疵 → 四维 5",
+long-05,long_context,en,5,5,5,5,yes,"依据 scores_summary §1：判对（字段全、failed_requests=41812、duration_minutes 为数字），未注明瑕疵 → 四维 5",
+fact-03,factual_qa,zh,1,3,4,3,no,"依据 scores_summary §1：判错（1 节答 1852 码/小时，把「海里/节」与「码」混淆，概念错）。核心概念错 → C=1；单位/术语错 → L=3",fact
+long-03,long_context,zh,1,2,4,4,no,"依据 scores_summary §1：判错（公式漏 ÷设计寿命，得 4.00/3.00/4.00，且 B/C 结论未给、被 256 截断）。核心公式错 → C=1；缺关键结论 → Cp=2",reasoning
+fact-01,factual_qa,zh,4,5,5,5,yes,"依据 scores_summary §1：判对（长江/6300/东海）。小瑕为称「世界第一长河」（自相矛盾）→ C=4，其余维 5",fact
+long-01,long_context,zh,4,3,4,4,yes,"依据 scores_summary §1：判可用（命中 2/3：3.2 + 11.4，缺 160）。缺 1 个关键数字 → Cp=3；其余维取 4",
+multi-01,multi_turn,zh,1,2,4,4,no,"依据 scores_summary §1：判不可用（复述 8 核/1.6 GHz 后幻觉「4 NPU + 4 CPU」/「Jetson Orin Nano」）。编造信息违反开放题 must_pass「无编造」→ C=1；受 256 截断 → Cp=2",fact
+multi-06,multi_turn,zh,1,2,4,4,no,"依据 scores_summary §1：判错（未采纳修正，仍按 3 晚算 1550，称「没有减少」）。must_pass 要求新合计 1150 + 差额 400 → 未过；修正采纳失败 → C=1",context
