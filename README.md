@@ -1,6 +1,6 @@
 # K1 上的 Qwen3.5 本地推理
 
-在 SpacemiT K1 上用进迭时空 llama.cpp 工具链部署 Qwen3.5-2B-Instruct 与 Qwen3.5-4B-Instruct，并提供下载、转换、量化、部署、测试脚本。最终部署配置为 Q4_0、ubatch 128。
+在 SpacemiT K1 上用进迭时空 llama.cpp 工具链部署 Qwen3.5-2B-Instruct 与 Qwen3.5-4B-Instruct，提供下载、转换、硬件感知混合量化、一键部署、多槽调度网关与全链路测试脚本。总决赛主力配置为 **IME1 硬件感知混合量化（`embQ4-gdnQ8`）+ `ubatch 128` + 双槽前缀亲和调度网关（`-np 2`）**。
 
 所有命令在仓库根目录执行。
 
@@ -165,17 +165,30 @@ python3 scripts/test/compare_variants.py results/quality/a/predictions.jsonl res
 
 测试集在 `test_data/docs/testset/prompts.jsonl`；`run_testset.py` / `build_ppl_corpus.py` 的默认探测路径不含该位置，用 `--prompts` 或 `TEST_PROMPTS` 显式指定。评分规则与原始输出见 [results/quality/](results/quality/)。
 
-## 决赛拓展：常驻服务共享前缀复用
+## 决赛拓展与总决赛升级（普适提速 + 自研调度网关）
 
-在初赛 `Q4_0 + -ub 128` 基础上，进一步验证了常驻 `llama-server` 单槽共享前缀复用（按「固定指令 → 固定手册 → 可变状态 → 当前问题」布局）对流式 TTFT 的优化效果：
+在初赛 `Q4_0 + -ub 128` 与选拔赛单槽前缀复用基础上，总决赛新增三项实测验证的端侧优化与工程组件：
 
-- 运行说明与命令：[scripts/finals_prefix/README.md](scripts/finals_prefix/README.md)
-- 实测数据与原始记录：[results/finals_prefix/实验数据说明.md](results/finals_prefix/实验数据说明.md)
+1. **硬件感知分层混合量化（`embQ4-gdnQ8`，100% 全场景普适提速）**：
+   - 依据进迭时空官方 X60 矩阵支持表（IME1 仅加速 `Q4_0/Q4_1/Q4_K/Q8_0`，不支持 `Q6_K/Q3_K`），将默认 `Q6_K` 的超大绑定词表/输出头 `token_embd.weight` 改回原生 IME1 `Q4_0`，同时将仅占 0.1%（~2 MiB）的 Gated DeltaNet 敏感门控层 `ssm_alpha/ssm_beta` 保护至原生 IME1 `Q8_0`。
+   - **同板同引擎实测**：2B 全场景 Decode **3.32 → 4.12 t/s（+24.1%）**、体积 −11.6%；4B 全场景 Decode **1.66 → 1.91 t/s（+15.1%）**、体积 −6.4%、同语料 PPL 仅 +0.97%（几乎无损）。
+   - 量化脚本：[scripts/convert/quantize_ime1_mixed.sh](scripts/convert/quantize_ime1_mixed.sh)
+2. **自研 K1 边缘推理调度网关（[gateway/](gateway/)）+ 双槽前缀亲和路由（`-np 2`）**：
+   - 零外部依赖 Python 标准库实现，兼容 OpenAI `/v1/chat/completions`，集成多槽 LCP/LRU 路由、自动前置结构化重排、冷文档实体保真压缩、超 8k 滚动摘要、防截断自动续写与内置可视化演示页（`/`）。
+   - **4B 真机实测**：多文档切换切回原手册 TTFT 从 **~104s → 1.10s（−99.0%）**，5 步混合总等待 **521.59s → 257.16s（−50.7%）**；全栈合体端到端联调（`ours-4B-embQ4-gdnQ8` + `-np 2` + `gateway/`）全部通过，峰值内存 **3.16 GiB**（稳压 7 GiB cgroup 内，`oom_kill=0`）。
+3. **零内存 N-gram 投机解码 + 硬件排雷证据**：
+   - 代码改写场景 `ngram-simple` 实现 2B **+41%** / 4B **+13.6%**（0 额外模型，输出逐字一致）；同时保留 0.8B 草稿模型、官方 `v0.2.7 SPACEMIT0` 与 6~8 核内存带宽实测排雷记录。
+
+总决赛一键启动（7 GiB cgroup 内同时拉起双槽 `llama-server` 与调度网关 + 演示页面）：
 
 ```bash
-bash scripts/finals_prefix/run.sh 4B layout models/gguf/ours-4B-Q4_0.gguf
-bash scripts/finals_prefix/run.sh 4B mixed models/gguf/ours-4B-Q4_0.gguf
+bash scripts/deploy_gateway.sh --model 4b --models-dir models/gguf --port 8090
 ```
+
+- 总决赛增量实验总表：[results/finals_opt/总决赛增量优化实验总表.md](results/finals_opt/总决赛增量优化实验总表.md)
+- 选拔赛单槽前缀复用说明：[scripts/finals_prefix/README.md](scripts/finals_prefix/README.md) / [实验数据说明](results/finals_prefix/实验数据说明.md)
+- 调度网关文档：[gateway/README.md](gateway/README.md)
+- 总决赛冻结配置：[configs/finals_gateway_deploy.env](configs/finals_gateway_deploy.env)
 
 ## 相关文件
 
@@ -184,9 +197,12 @@ bash scripts/finals_prefix/run.sh 4B mixed models/gguf/ours-4B-Q4_0.gguf
 | 赛题要求 | [赛题要求.md](赛题要求.md) |
 | 性能报告（决赛版） | [docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf](docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf) |
 | 转换与部署说明 | [docs/模型转换与部署说明.pdf](docs/模型转换与部署说明.pdf) |
+| 总决赛增量优化总表 | [results/finals_opt/总决赛增量优化实验总表.md](results/finals_opt/总决赛增量优化实验总表.md) |
+| 总决赛技术调研与论文清单 | [docs/总决赛技术调研与优化方案选型.md](docs/总决赛技术调研与优化方案选型.md) / [核心论文清单](docs/大模型推理加速核心论文清单.md) |
+| 总决赛答辩讲稿与问答速查 | [docs/总决赛答辩讲稿与评委问答速查.md](docs/总决赛答辩讲稿与评委问答速查.md) |
 | 对照一（量化格式） | [configs/cmp1_q4km_imatrix_vs_q4_0.md](configs/cmp1_q4km_imatrix_vs_q4_0.md) |
 | 对照二（ubatch） | [configs/cmp2_q4_0_ub512_vs_ub128.md](configs/cmp2_q4_0_ub512_vs_ub128.md) |
-| 最终配置 | [configs/final_deploy.env](configs/final_deploy.env) |
+| 最终部署配置 | [configs/final_deploy.env](configs/final_deploy.env) / [总决赛网关配置](configs/finals_gateway_deploy.env) |
 | 结果索引 | [results/README.md](results/README.md) |
 | 共享前缀复用数据 | [results/finals_prefix/实验数据说明.md](results/finals_prefix/实验数据说明.md) |
 | 产物台账 | [results/summary/量化产物台账.md](results/summary/量化产物台账.md) |
@@ -197,16 +213,19 @@ bash scripts/finals_prefix/run.sh 4B mixed models/gguf/ours-4B-Q4_0.gguf
 ```text
 .
 ├── 赛题要求.md
-├── configs/            对照配置与最终配置
+├── gateway/            自研 K1 边缘推理调度网关 + 可视化演示界面 + 单元测试
+├── configs/            对照配置、初赛与总决赛冻结部署配置
 ├── scripts/            部署、转换、运行、测试脚本
-│   ├── deploy.sh
-│   ├── convert/        下载、转换、imatrix、量化
+│   ├── deploy.sh       单服务一键部署
+│   ├── deploy_gateway.sh 总决赛全栈一键部署（embQ4-gdnQ8 + 双槽 + 调度网关）
+│   ├── convert/        下载、转换、imatrix、量化、IME1 混合量化
 │   ├── run/            本地测量与对照运行
 │   ├── test/           吞吐、质量、结果分析
-│   └── finals_prefix/  决赛共享前缀复用实验脚本
+│   ├── finals_prefix/  选拔赛共享前缀复用实验脚本
+│   └── finals_opt/     总决赛增量优化实测与端到端联调脚本
 ├── test_data/          固定测试输入
-├── results/            原始日志、CSV、质量输出、汇总与共享前缀数据
-├── docs/               性能测试报告（决赛版）、部署说明与图表
+├── results/            原始日志、CSV、质量输出、汇总、选拔赛与总决赛数据
+├── docs/               性能测试报告、部署说明、技术调研、论文清单与答辩讲稿
 ├── patches/            上游源码实验补丁与构建记录（附录级）
 └── manifests/          文件清单与校验值
 ```
