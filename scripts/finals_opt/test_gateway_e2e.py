@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end integration test of K1 Gateway + ours-4B-embQ4-gdnQ8.gguf on real K1 board.
-
-Verifies:
-  1. /health and / (Demo UI HTML) return HTTP 200
-  2. Multi-slot prefix-affinity routing (Harbor -> Summit -> Harbor) hits slot 0 on return
-  3. Cold-start entity-preserving compression preserves needle facts while cutting prompt_n
-  4. Anti-truncation auto-continuation seamlessly extends clipped output
-  5. /k1/stats reports live router hit rate and slot states
-"""
+"""End-to-end integration test for gateway routing, compression, and continuation."""
 from __future__ import annotations
 
 import json

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# End-to-end K1 board integration test:
-#   ours-4B-embQ4-gdnQ8.gguf + llama-server (-np 2 -c 16384 -ub 128) + K1 Gateway (port 8090)
-#   strictly inside 7 GiB cgroup v2 (MemoryMax=7G, MemorySwapMax=0).
+# End-to-end board integration test for embQ4-gdnQ8, dual-slot llama-server, and gateway.
 set -euo pipefail
 export LC_ALL=C
 

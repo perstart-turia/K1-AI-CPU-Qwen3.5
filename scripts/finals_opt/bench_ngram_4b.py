@@ -1,12 +1,5 @@
 #!/usr/bin/env python3
-"""Benchmark draftless N-gram speculative decoding on K1 4B/2B Q4_0.
-
-Measures decode throughput (tokens/s), draft acceptance rate, TTFT, and
-byte-exact output equivalence across 3 representative edge tasks:
-  1. code_edit   : refactor existing Python code (high prompt overlap)
-  2. doc_extract : extract structured fields from a technical manual (RAG/QA)
-  3. open_qa     : open-ended RISC-V explanation (regression check for low-overlap)
-"""
+"""N-gram speculative decoding benchmark across code edit, document extraction, and open QA."""
 from __future__ import annotations
 
 import json

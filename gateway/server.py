@@ -1,16 +1,4 @@
-"""K1 Edge Inference Scheduling Gateway (OpenAI-compatible + Live Telemetry + Demo UI).
-
-Zero external dependencies (Python 3 standard library only) so it runs directly on
-SpacemiT K1 Bianbu Linux and Windows development machines.
-
-Features:
-  - Radix/LCP multi-slot prefix-affinity routing (eliminates cross-document eviction thrashing)
-  - Canonical prompt layout reordering (System -> Static Doc -> Mutable State -> Question)
-  - Optional cold-start lightweight prompt compression for long unseen documents
-  - Rolling history compaction for long multi-turn conversations (>8k inflection)
-  - Automatic anti-truncation continuation when finish_reason == "length"
-  - Real-time telemetry endpoint (/k1/stats) & built-in comparison UI (/)
-"""
+"""OpenAI-compatible scheduling gateway for llama-server on SpacemiT K1."""
 from __future__ import annotations
 
 import argparse
@@ -34,7 +22,6 @@ from .radix_router import RadixSlotRouter
 
 
 def _read_cgroup_memory_mb() -> float | None:
-    """Read current/peak cgroup v2 memory usage on Linux if available."""
     for candidate in ("/sys/fs/cgroup/memory.current", "/proc/self/status"):
         p = Path(candidate)
         if not p.exists():
@@ -52,8 +39,6 @@ def _read_cgroup_memory_mb() -> float | None:
 
 
 class K1GatewayEngine:
-    """Core orchestration engine bridging client API calls and resident llama-server."""
-
     def __init__(
         self,
         backend_url: str = "http://127.0.0.1:18080",
@@ -84,7 +69,6 @@ class K1GatewayEngine:
             return json.load(resp)["tokens"]
 
     def build_prompt_from_request(self, body: dict) -> tuple[str, dict]:
-        """Accept either OpenAI `messages` or K1 structured fields (`static_document`, `mutable_state`, `question`)."""
         k1_opts = body.get("k1_options") or {}
         enable_thinking = bool(k1_opts.get("enable_thinking", False))
         compress_cold = bool(k1_opts.get("compress_cold", self.enable_cold_compression))
@@ -275,7 +259,7 @@ def make_handler(engine: K1GatewayEngine):
                 self._send_json(400, {"error": str(exc)})
             except URLError as exc:
                 self._send_json(502, {"error": f"Backend llama-server unreachable: {exc}"})
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 self._send_json(500, {"error": str(exc)})
 
         def log_message(self, fmt: str, *args: Any) -> None:
@@ -285,14 +269,14 @@ def make_handler(engine: K1GatewayEngine):
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="K1 Edge Inference Scheduling Gateway")
+    ap = argparse.ArgumentParser(description="K1 inference scheduling gateway")
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8090)
-    ap.add_argument("--backend", default="http://127.0.0.1:18080", help="Backend llama-server base URL")
-    ap.add_argument("--slots", type=int, default=2, help="Number of llama-server slots (-np)")
+    ap.add_argument("--backend", default="http://127.0.0.1:18080", help="Backend llama-server URL")
+    ap.add_argument("--slots", type=int, default=2, help="Backend llama-server slot count")
     ap.add_argument("--min-match-tokens", type=int, default=64)
-    ap.add_argument("--compress-cold", action="store_true", help="Enable cold-start lightweight document compression")
-    ap.add_argument("--auto-continue", type=int, default=0, help="Auto-continuation rounds on length truncation")
+    ap.add_argument("--compress-cold", action="store_true", help="Enable cold document compression")
+    ap.add_argument("--auto-continue", type=int, default=0, help="Auto-continuation rounds on length limit")
     args = ap.parse_args(argv)
 
     engine = K1GatewayEngine(
@@ -303,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
         auto_continue_max_rounds=args.auto_continue,
     )
     httpd = ThreadingHTTPServer((args.host, args.port), make_handler(engine))
-    print(f"K1 Gateway listening on http://{args.host}:{args.port} -> backend {args.backend} (slots={args.slots})", flush=True)
+    print(f"K1 Gateway listening on http://{args.host}:{args.port} -> {args.backend} slots={args.slots}", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

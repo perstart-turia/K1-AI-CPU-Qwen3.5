@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Run 4B Q4_0 + 0.8B Q4_0 universal draft-model speculative decoding inside 7 GiB cgroup v2.
-# Uses the exact same 3 tasks as bench_ngram_4b.py (zero redundant baseline re-runs).
+# Draft-model speculative decoding benchmark with 4B Q4_0 target and 0.8B Q4_0 draft.
 set -euo pipefail
 export LC_ALL=C
 

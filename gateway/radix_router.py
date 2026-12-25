@@ -1,9 +1,4 @@
-"""Radix / Longest-Common-Prefix multi-slot router with LRU eviction.
-
-Inspired by SGLang RadixAttention (Zheng et al., NeurIPS 2024) and adapted for
-SpacemiT K1 + Qwen3.5 hybrid Gated DeltaNet models where each resident slot holds
-its own in-memory recurrent state + KV checkpoints (48 MiB + 32 KiB/tok on 4B).
-"""
+"""Multi-slot longest-common-prefix router with LRU eviction."""
 from __future__ import annotations
 
 import hashlib
@@ -23,7 +18,7 @@ class SlotState:
 
 
 class RadixSlotRouter:
-    """Routes incoming tokenized prompts to the llama-server slot with maximum prefix overlap."""
+    """Assign each tokenized prompt to the slot with the longest prefix match."""
 
     def __init__(self, n_slots: int = 2, min_match_tokens: int = 64) -> None:
         if n_slots < 1:
@@ -55,7 +50,6 @@ class RadixSlotRouter:
         return hashlib.sha256(raw).hexdigest()[:12]
 
     def route(self, tokens: list[int]) -> dict:
-        """Select optimal slot id for `tokens` and update slot state."""
         with self._lock:
             now = time.monotonic()
             best_slot = -1

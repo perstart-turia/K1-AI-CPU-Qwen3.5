@@ -1,241 +1,146 @@
-# K1 上的 Qwen3.5 本地推理
+# SpacemiT K1 平台 Qwen3.5 本地推理优化与部署
 
-在 SpacemiT K1 上用进迭时空 llama.cpp 工具链部署 Qwen3.5-2B-Instruct 与 Qwen3.5-4B-Instruct，提供下载、转换、硬件感知混合量化、一键部署、多槽调度网关与全链路测试脚本。总决赛主力配置为 **IME1 硬件感知混合量化（`embQ4-gdnQ8`）+ `ubatch 128` + 双槽前缀亲和调度网关（`-np 2`）**。
+本项目面向进迭时空 SpacemiT K1 8GB 平台，基于官方开源 `llama.cpp` 工具链完成 Qwen3.5-2B-Instruct 与 Qwen3.5-4B-Instruct 的离线转换、量化优化、运行时调优、多槽调度网关实现与全链路评测。最终主力方案采用 `embQ4-gdnQ8` 硬件感知混合量化、`ubatch=128` 微批配置，以及双槽前缀亲和调度网关。所有命令均在仓库根目录执行。
 
-所有命令在仓库根目录执行。
+## 运行环境与约束
 
-## 环境
-
-推理环境（报告主方案）：
-
-| 项 | 值 |
+| 项目 | 配置 |
 |---|---|
-| 平台 | SpacemiT K1，8×X60 @1.6 GHz，RVV 1.0（VLEN=256）+ IME |
-| 系统 | Bianbu 2.3，内核 6.6.63-cloud |
-| 工具链 | llama.cpp-tools-spacemit 0.1.1-bpo1+6，build 17ce6aa，IME1 |
-| 二进制 | `/usr/bin/llama-server`、`/usr/bin/llama-completion` |
+| 硬件平台 | SpacemiT K1，8 核 X60 1.6 GHz，支持 RVV 1.0 VLEN=256 与 IME1 |
+| 操作系统 | Bianbu 2.3，Linux 内核 6.6.63-cloud |
+| 推理工具链 | `llama.cpp-tools-spacemit` 0.1.1-bpo1+6，build `17ce6aa` |
+| 内存限制 | Linux cgroup v2 强制限制 `memory.max=7G`、`memory.swap.max=0`，全程零 OOM |
 
-内存限制是 cgroup v2 的 `memory.max=7G`、`memory.swap.max=0`（不是整机 8 GB）。环境记录见 [results/raw_logs/deploy_env.txt](results/raw_logs/deploy_env.txt)。
+主方案直接使用厂商 apt 预编译二进制 `/usr/bin/llama-server` 与 `/usr/bin/llama-completion`，不依赖私改内核。源码级对照实验归档在 [patches/README.md](patches/README.md)。
 
-主方案使用厂商 apt 二进制包，不重新编译推理工具；[patches/](patches/README.md) 里的上游源码实验不参与主方案。
+## 核心优化与实测结论
 
-各脚本依赖：
+项目从初赛基线到总决赛按物理瓶颈分阶段迭代，所有结果均在同一 K1 硬件、7 GiB 内存硬限下实测记录，详细数据与原始日志索引见 [results/summary/final_summary.md](results/summary/final_summary.md)。
 
-- `deploy.sh`：llama-server（cli 模式需 llama-completion 或 llama-cli）、python3、`scripts/run/memcap.sh`（套 7G cgroup）。不需要 curl。
-- `dl_models.sh`：curl、python3。
-- `convert_pipeline.sh` / `make_imatrix.sh`：llama.cpp 源码目录（`SRC_DIR`，含 `convert_hf_to_gguf.py` 与 gguf-py）、`llama-quantize`、`llama-imatrix`、python3。
-- `bench.py`：llama-bench 在 PATH 中。
+| 优化阶段 | 方案 | 实测收益 | 适用范围 |
+|---|---|---|---|
+| 量化格式选型 | `Q4_K_M` 调整为 `Q4_0` | 2B Prefill +30.0%、Decode +15.7%；4B Prefill +26.0%、Decode +18.5% | 全场景通用 |
+| 微批分块调优 | `-ub 512` 调整为 `-ub 128` | 4B TTFT −19.8%，8.7k 长上下文 Prefill +24.0%，峰值内存 −11.5% 至 −15.3% | 全场景通用 |
+| 硬件感知混合量化 | `embQ4-gdnQ8`：词表与输出头量化为 `Q4_0`，`ssm_alpha`/`ssm_beta` 保护为 `Q8_0` | 2B Decode 再增 +24.1% 至 4.12 t/s、体积 −11.6%；4B Decode 再增 +15.1% 至 1.91 t/s、体积 −6.4%，同语料 PPL 仅增 0.97% | 全场景通用 |
+| 多槽前缀亲和网关 | 双槽 `-np 2` 常驻 + LCP/LRU 路由 + 提示词结构化重排 + 冷文档压缩 + 自动续写 | 4B 跨文档切回 TTFT 由 ~104 s 降至 1.10 s，五步混合总等待 −50.7%；全栈峰值内存 3.16 GiB | 多文档、长对话与高重叠任务 |
+| 零内存投机解码 | `ngram-simple` | 代码改写场景 2B 达 4.95 t/s、4B 提速 +13.6%，输出逐字一致 | 代码与原文改写场景 |
 
-## 准备模型
+## 模型准备与量化
 
-把 GGUF 放入 `models/gguf/`：
+官方仓库为 `Qwen/Qwen3.5-2B` 与 `Qwen/Qwen3.5-4B`。模型权重与 GGUF 不随代码仓库分发，校验值记录在 [results/summary/量化产物台账.md](results/summary/量化产物台账.md)。
 
-```text
-models/gguf/
-├── ours-2B-Q4_0.gguf
-├── ours-2B-Q4_K_M.gguf
-├── ours-4B-Q4_0.gguf
-└── ours-4B-Q4_K_M.gguf
-```
-
-模型权重与 GGUF 不随包分发，需自行准备；字节数与 SHA-256 见 [results/summary/量化产物台账.md](results/summary/量化产物台账.md)。模型在其他目录时传 `--models-dir`，或直接传 `--model /path/to/model.gguf`。从官方权重生成的方法见下文「模型转换与量化」。
-
-## 部署与运行
-
-`deploy.sh` 只校验模型、启动 llama-server、发送一条测试请求，不安装软件、不下载模型。
-
-先检查配置（不启动服务）：
+下载官方权重时必须通过 `--revision` 或环境变量 `MODEL_REVISION` 固定提交版本：
 
 ```bash
-bash scripts/deploy.sh --model 2b --dry-run
-bash scripts/deploy.sh --model 4b --dry-run
+bash scripts/convert/dl_models.sh --what official --revision <commit_or_tag>
 ```
 
-启动服务：
-
-```bash
-bash scripts/deploy.sh --model 2b
-```
-
-或 `--model 4b`。默认监听 `127.0.0.1:8080`。脚本会校验模型与 MANIFEST.sha256、生成运行配置和启动脚本（`logs/`）、在 cgroup 上限内启动 llama-server，并发送一条冒烟请求（结果写 `results/deploy_smoke_*.json`）。
-
-发送请求：
-
-```bash
-curl -s http://127.0.0.1:8080/v1/chat/completions \
-  -H 'Content-Type: application/json' \
-  -d '{"messages":[{"role":"user","content":"用一句话解释 RISC-V"}],"max_tokens":64}'
-```
-
-CLI 模式：
-
-```bash
-bash scripts/deploy.sh --model 2b --mode cli --prompt "用一句话解释 RISC-V"
-```
-
-运行参数（deploy.sh 默认值）：
-
-| 参数 | 默认 |
-|---|---|
-| `--quant` | Q4_0 |
-| `--ctx` | 8192 |
-| `--threads` | 4 |
-| `--batch` / `--ubatch` | 2048 / 128 |
-| `--fa` | 0 |
-| `--memcap` | 7G |
-| `--port` | 8080 |
-
-[configs/final_deploy.env](configs/final_deploy.env) 用同样数值并额外固定 `CTK=f16`、`CTV=f16`（deploy.sh 默认留空，交给二进制默认）。按报告配置启动：
-
-```bash
-set -a; . configs/final_deploy.env; set +a
-bash scripts/deploy.sh --model 2b
-```
-
-本项目按单模型运行，未验证两个模型同时运行的内存需求。
-
-## 模型转换与量化
-
-官方仓库：`Qwen/Qwen3.5-2B`、`Qwen/Qwen3.5-4B`。
-
-下载（需固定 revision）：
-
-```bash
-bash scripts/convert/dl_models.sh --what official --revision <commit|tag>
-```
-
-必须显式给 `--revision` 或环境变量 `MODEL_REVISION`，否则脚本退出。默认端点为 `hf-mirror.com`，用 `HF_ENDPOINT` 修改。脚本下载后校验文件大小与 sha256。磁盘：2B 约 4.5 GB，4B 约 8.5 GB。
-
-转换（x86 上执行；riscv64 无 torch 轮子）：
+在 x86 主机完成 safetensors 到 f16 GGUF 转换，默认排除 MTP/NextN 层：
 
 ```bash
 bash scripts/convert/convert_pipeline.sh --model 2b --stages convert
 bash scripts/convert/convert_pipeline.sh --model 4b --stages convert
 ```
 
-Python 依赖见 [requirements.txt](requirements.txt)（转换依赖未全部固定版本）。
-
-imatrix 与量化（把 f16 GGUF 拷到板端后执行）：
+将 f16 GGUF 拷贝到 K1 开发板后，执行标准量化或主力混合量化：
 
 ```bash
-bash scripts/convert/convert_pipeline.sh --model 2b --stages imatrix,quant
-bash scripts/convert/convert_pipeline.sh --model 4b --stages imatrix,quant
+# 生成主力 embQ4-gdnQ8 模型
+bash scripts/convert/quantize_ime1_mixed.sh models/gguf/Qwen3.5-2B-f16-nomtp.gguf models/gguf/ours-2B-embQ4-gdnQ8.gguf 4
+bash scripts/convert/quantize_ime1_mixed.sh models/gguf/Qwen3.5-4B-f16-nomtp.gguf models/gguf/ours-4B-embQ4-gdnQ8.gguf 4
+
+# 如需复现初赛 Q4_0 / Q4_K_M / Q8_0 对照组
+bash scripts/convert/convert_pipeline.sh --model 2b --stages imatrix,quant --calib test_data/docs/testset/ppl_corpus.txt
 ```
 
-- `--stages` 可取 convert、imatrix、quant 的任意子集。
-- 产物已存在且通过校验时跳过；`--force` 重做。
-- 默认量化 `Q4_0,Q4_K_M,Q8_0`；只有 K/IQ 量化档使用 imatrix，Q4_0/Q8_0 不传。
-- 默认排除 MTP/NextN 层；`--with-mtp` 会改变产物，不属于报告的对照配置。
-- 报告用的 imatrix 校准语料是 `test_data/docs/testset/ppl_corpus.txt`；复现时加 `--calib test_data/docs/testset/ppl_corpus.txt`，否则 `make_imatrix.sh` 自动挑选。
-- 每阶段写日志，产物校验值写入 `models/gguf/MANIFEST.sha256`。
+## 一键部署与运行
 
-## 测试与报告
-
-吞吐对照（llama-bench 口径，量化格式选型）：
+`scripts/deploy.sh` 是统一部署入口，支持 `server`、`cli` 与 `gateway` 三种模式。脚本默认优先查找 `embQ4-gdnQ8` 量化模型，不存在时自动回退到同规格 `Q4_0` 模型，并在 7 GiB cgroup 上限内运行。
 
 ```bash
-python3 scripts/test/bench.py --models models/gguf/ours-2B-Q4_0.gguf \
-  --threads 4 --fa 0 --batch 2048 --ubatch 512 --ctk f16 --ctv f16 \
-  -p 512 -n 128 -r 3 --label opt-ours-q4_0 --memcap 7G --out results/bench.csv
+# 仅校验参数与模型，不实际启动
+bash scripts/deploy.sh --model 4b --mode gateway --dry-run
+
+# 推荐方式：启动双槽 llama-server 与调度网关，监听 8090 端口并开放网页演示页
+bash scripts/deploy.sh --model 4b --mode gateway --port 8090
+
+# 单槽标准服务模式，监听 8080 端口并自动执行冒烟测试
+bash scripts/deploy.sh --model 2b --mode server
+
+# 命令行单次推理模式
+bash scripts/deploy.sh --model 2b --mode cli --prompt "用一句话解释 RISC-V"
 ```
 
-完整命令与结果见 [configs/cmp1_q4km_imatrix_vs_q4_0.md](configs/cmp1_q4km_imatrix_vs_q4_0.md)。
-
-micro-batch 对照（llama-completion 真实 prompt 口径）：
+也可直接加载统一部署配置 [configs/final_deploy.env](configs/final_deploy.env)：
 
 ```bash
+set -a; . configs/final_deploy.env; set +a
+bash scripts/deploy.sh --model 4b
+```
+
+服务启动后可向 `/v1/chat/completions` 发送 OpenAI 兼容请求，在 `gateway` 模式下浏览器访问 `http://<board-ip>:8090/` 即可查看实时延迟、吞吐、缓存命中率与内存占用。
+
+```bash
+curl -s http://127.0.0.1:8090/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{"messages":[{"role":"user","content":"用一句话解释 RISC-V"}],"max_tokens":64}'
+```
+
+## 评测与单元测试
+
+```bash
+# 调度网关离线单元测试
+python3 -m unittest -v gateway.test_gateway
+
+# 吞吐基准测试
+python3 scripts/test/bench.py --models models/gguf/ours-4B-embQ4-gdnQ8.gguf \
+  --threads 4 --fa 0 --batch 2048 --ubatch 128 --ctk f16 --ctv f16 \
+  -p 512 -n 128 -r 3 --label embQ4-gdnQ8 --memcap 7G --out results/bench.csv
+
+# 微批与长上下文对照
 bash scripts/run/run_ttft_ub_ab.sh
 bash scripts/run/run_longctx_ub_ab.sh
 bash scripts/run/run_sustain_ub_ab.sh
-```
 
-配置、输入路径与结果见 [configs/cmp2_q4_0_ub512_vs_ub128.md](configs/cmp2_q4_0_ub512_vs_ub128.md)。脚本默认从 `models/gguf/` 读模型、从 `test_data/` 读输入，写 `results/final_ub128/`；路径覆盖变量见该配置。历史记录在 `results/raw_logs/board_export/final_ub128/`，脚本不覆盖 `results/csv/` 与 `results/raw_logs/` 中的既有记录。
-
-两组对照各自使用自己的 baseline，收益比例不合并、不相加。
-
-质量测试（需先启动 llama-server）：
-
-```bash
+# 30 题质量测试集
 python3 scripts/test/run_testset.py --base-url http://127.0.0.1:8080 \
-  --tag q4_0-base --prompts test_data/docs/testset/prompts.jsonl
-python3 scripts/test/aggregate_scores.py results/quality/q4_0-base/scores.csv
-python3 scripts/test/build_ppl_corpus.py --check
-python3 scripts/test/compare_variants.py results/quality/a/predictions.jsonl results/quality/b/predictions.jsonl --out agree.csv
+  --tag 4b-embQ4-gdnQ8 --prompts test_data/docs/testset/prompts.jsonl
 ```
 
-测试集在 `test_data/docs/testset/prompts.jsonl`；`run_testset.py` / `build_ppl_corpus.py` 的默认探测路径不含该位置，用 `--prompts` 或 `TEST_PROMPTS` 显式指定。评分规则与原始输出见 [results/quality/](results/quality/)。
-
-## 决赛拓展与总决赛升级（普适提速 + 自研调度网关）
-
-在初赛 `Q4_0 + -ub 128` 与选拔赛单槽前缀复用基础上，总决赛新增三项实测验证的端侧优化与工程组件：
-
-1. **硬件感知分层混合量化（`embQ4-gdnQ8`，100% 全场景普适提速）**：
-   - 依据进迭时空官方 X60 矩阵支持表（IME1 仅加速 `Q4_0/Q4_1/Q4_K/Q8_0`，不支持 `Q6_K/Q3_K`），将默认 `Q6_K` 的超大绑定词表/输出头 `token_embd.weight` 改回原生 IME1 `Q4_0`，同时将仅占 0.1%（~2 MiB）的 Gated DeltaNet 敏感门控层 `ssm_alpha/ssm_beta` 保护至原生 IME1 `Q8_0`。
-   - **同板同引擎实测**：2B 全场景 Decode **3.32 → 4.12 t/s（+24.1%）**、体积 −11.6%；4B 全场景 Decode **1.66 → 1.91 t/s（+15.1%）**、体积 −6.4%、同语料 PPL 仅 +0.97%（几乎无损）。
-   - 量化脚本：[scripts/convert/quantize_ime1_mixed.sh](scripts/convert/quantize_ime1_mixed.sh)
-2. **自研 K1 边缘推理调度网关（[gateway/](gateway/)）+ 双槽前缀亲和路由（`-np 2`）**：
-   - 零外部依赖 Python 标准库实现，兼容 OpenAI `/v1/chat/completions`，集成多槽 LCP/LRU 路由、自动前置结构化重排、冷文档实体保真压缩、超 8k 滚动摘要、防截断自动续写与内置可视化演示页（`/`）。
-   - **4B 真机实测**：多文档切换切回原手册 TTFT 从 **~104s → 1.10s（−99.0%）**，5 步混合总等待 **521.59s → 257.16s（−50.7%）**；全栈合体端到端联调（`ours-4B-embQ4-gdnQ8` + `-np 2` + `gateway/`）全部通过，峰值内存 **3.16 GiB**（稳压 7 GiB cgroup 内，`oom_kill=0`）。
-3. **零内存 N-gram 投机解码 + 硬件排雷证据**：
-   - 代码改写场景 `ngram-simple` 实现 2B **+41%** / 4B **+13.6%**（0 额外模型，输出逐字一致）；同时保留 0.8B 草稿模型、官方 `v0.2.7 SPACEMIT0` 与 6~8 核内存带宽实测排雷记录。
-
-总决赛一键启动（7 GiB cgroup 内同时拉起双槽 `llama-server` 与调度网关 + 演示页面）：
-
-```bash
-bash scripts/deploy_gateway.sh --model 4b --models-dir models/gguf --port 8090
-```
-
-- 总决赛增量实验总表：[results/finals_opt/总决赛增量优化实验总表.md](results/finals_opt/总决赛增量优化实验总表.md)
-- 选拔赛单槽前缀复用说明：[scripts/finals_prefix/README.md](scripts/finals_prefix/README.md) / [实验数据说明](results/finals_prefix/实验数据说明.md)
-- 调度网关文档：[gateway/README.md](gateway/README.md)
-- 总决赛冻结配置：[configs/finals_gateway_deploy.env](configs/finals_gateway_deploy.env)
-
-## 相关文件
-
-| 内容 | 路径 |
-|---|---|
-| 赛题要求 | [赛题要求.md](赛题要求.md) |
-| 性能报告（决赛版） | [docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf](docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf) |
-| 转换与部署说明 | [docs/模型转换与部署说明.pdf](docs/模型转换与部署说明.pdf) |
-| 总决赛增量优化总表 | [results/finals_opt/总决赛增量优化实验总表.md](results/finals_opt/总决赛增量优化实验总表.md) |
-| 总决赛技术调研与论文清单 | [docs/总决赛技术调研与优化方案选型.md](docs/总决赛技术调研与优化方案选型.md) / [核心论文清单](docs/大模型推理加速核心论文清单.md) |
-| 总决赛答辩讲稿与问答速查 | [docs/总决赛答辩讲稿与评委问答速查.md](docs/总决赛答辩讲稿与评委问答速查.md) |
-| 对照一（量化格式） | [configs/cmp1_q4km_imatrix_vs_q4_0.md](configs/cmp1_q4km_imatrix_vs_q4_0.md) |
-| 对照二（ubatch） | [configs/cmp2_q4_0_ub512_vs_ub128.md](configs/cmp2_q4_0_ub512_vs_ub128.md) |
-| 最终部署配置 | [configs/final_deploy.env](configs/final_deploy.env) / [总决赛网关配置](configs/finals_gateway_deploy.env) |
-| 结果索引 | [results/README.md](results/README.md) |
-| 共享前缀复用数据 | [results/finals_prefix/实验数据说明.md](results/finals_prefix/实验数据说明.md) |
-| 产物台账 | [results/summary/量化产物台账.md](results/summary/量化产物台账.md) |
-| 测试输入说明 | [test_data/README.md](test_data/README.md) |
-| 源码补丁 | [patches/README.md](patches/README.md) |
-| 文件清单与校验 | [manifests/SHA256SUMS](manifests/SHA256SUMS) |
+## 目录结构
 
 ```text
 .
 ├── 赛题要求.md
-├── gateway/            自研 K1 边缘推理调度网关 + 可视化演示界面 + 单元测试
-├── configs/            对照配置、初赛与总决赛冻结部署配置
-├── scripts/            部署、转换、运行、测试脚本
-│   ├── deploy.sh       单服务一键部署
-│   ├── deploy_gateway.sh 总决赛全栈一键部署（embQ4-gdnQ8 + 双槽 + 调度网关）
-│   ├── convert/        下载、转换、imatrix、量化、IME1 混合量化
-│   ├── run/            本地测量与对照运行
-│   ├── test/           吞吐、质量、结果分析
-│   ├── finals_prefix/  选拔赛共享前缀复用实验脚本
-│   └── finals_opt/     总决赛增量优化实测与端到端联调脚本
-├── test_data/          固定测试输入
-├── results/            原始日志、CSV、质量输出、汇总、选拔赛与总决赛数据
-├── docs/               性能测试报告、部署说明、技术调研、论文清单与答辩讲稿
-├── patches/            上游源码实验补丁与构建记录（附录级）
-└── manifests/          文件清单与校验值
+├── configs/            对照配置与统一部署参数 final_deploy.env
+├── docs/               正式测试报告 PDF、部署说明 PDF、技术选型与答辩资料
+├── gateway/            K1 推理调度网关、网页控制台与单元测试
+├── manifests/          文件清单与 SHA-256 校验值
+├── patches/            上游源码分析补丁与构建记录
+├── results/            原始日志、CSV、质量评测输出与实验汇总
+├── scripts/            统一部署、转换量化、基准评测与端到端联调脚本
+└── test_data/          固定测试集与长上下文评测输入
 ```
 
-## 已知限制
+## 主要文档与数据索引
 
-- 官方模型 revision 未记录；下载脚本要求固定 revision，但不能据此补齐历史版本。
-- 持续生成的原始 926 token 输入缺失；`test_data/tests/longctx_tier_1k.txt` 为 973 token，不能替代。用 `SUSTAIN_PROMPT` 指定其他输入只能走通流程，不能复现原场景。
-- 测试运行在 16 GiB 实例并施加 7 GiB cgroup 上限，未在物理 8 GB 开发板上复测；内存数字是 cgroup 记账值。
-- 厂商包 `-t 5` 及以上触发 SIGABRT（`ime.cpp:1704`），必须用 `-t 4`。
-- 厂商二进制包对应的公开源码 commit 未获得。
+| 内容 | 路径 |
+|---|---|
+| 赛题要求 | [赛题要求.md](赛题要求.md) |
+| 全阶段实验结果总表 | [results/summary/final_summary.md](results/summary/final_summary.md) |
+| 模型量化产物台账 | [results/summary/量化产物台账.md](results/summary/量化产物台账.md) |
+| 优化方案与技术选型 | [docs/优化方案与技术选型.md](docs/优化方案与技术选型.md) |
+| 答辩讲稿与评委问答 | [docs/答辩讲稿与评委问答.md](docs/答辩讲稿与评委问答.md) |
+| 性能测试报告 PDF | [docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf](docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf) |
+| 模型转换与部署说明 PDF | [docs/模型转换与部署说明.pdf](docs/模型转换与部署说明.pdf) |
+| 调度网关说明 | [gateway/README.md](gateway/README.md) |
+| 统一部署配置 | [configs/final_deploy.env](configs/final_deploy.env) |
+| 结果目录总索引 | [results/README.md](results/README.md) |
+| 文件完整性校验 | [manifests/SHA256SUMS](manifests/SHA256SUMS) |
 
-文件完整性校验：`sha256sum -c manifests/SHA256SUMS`
+## 已知边界与限制
+
+- 官方模型下载脚本要求显式指定 `--revision`，历史初赛下载版本未做补录。
+- 实测在 16 GiB 云实例上施加 `MemoryMax=7G` 与 `MemorySwapMax=0` 的 cgroup v2 硬限，内存数据均为内核 cgroup 统计值。
+- 厂商 `v0.1.1` 二进制在 `-t 5` 及以上默认触发 `ime.cpp:1704` 断言中止；即便关闭 TCM 绕过断言，实测 6 核解码速率也较 4 核下降 76.3%，因此 K1 固定使用 `-t 4`。
+- 文件完整性核验命令：`sha256sum -c manifests/SHA256SUMS`。

@@ -1,4 +1,4 @@
-"""Offline unit tests for K1 Edge Inference Scheduling Gateway."""
+"""Unit tests for gateway routing and prompt optimization."""
 from __future__ import annotations
 
 import unittest
@@ -17,23 +17,19 @@ class TestRadixSlotRouter(unittest.TestCase):
         harbor_prefix = list(range(1, 201))
         summit_prefix = list(range(1001, 1201))
 
-        # 1. Open Harbor -> slot 0 (cold)
         r1 = router.route(harbor_prefix + [501, 502])
         self.assertEqual(r1["slot_id"], 0)
         self.assertEqual(r1["decision"], "cold_empty_slot")
 
-        # 2. Switch to Summit -> slot 1 (cold, does NOT evict Harbor!)
         r2 = router.route(summit_prefix + [601, 602])
         self.assertEqual(r2["slot_id"], 1)
         self.assertEqual(r2["decision"], "cold_empty_slot")
 
-        # 3. Return to Harbor -> routes back to slot 0 with 200-token prefix hit!
         r3 = router.route(harbor_prefix + [599, 600])
         self.assertEqual(r3["slot_id"], 0)
         self.assertEqual(r3["decision"], "prefix_hit")
         self.assertEqual(r3["matched_prefix_tokens"], 200)
 
-        # 4. Return to Summit -> routes back to slot 1 with 200-token prefix hit!
         r4 = router.route(summit_prefix + [699, 700])
         self.assertEqual(r4["slot_id"], 1)
         self.assertEqual(r4["decision"], "prefix_hit")

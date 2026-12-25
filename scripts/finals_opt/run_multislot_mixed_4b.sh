@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run incremental 4B multi-slot (-np 2, 8192/slot) prefix-affinity test inside 7 GiB cgroup v2.
+# Multi-slot prefix-affinity benchmark on 4B inside a 7 GiB cgroup v2 limit.
 set -euo pipefail
 export LC_ALL=C
 
@@ -16,7 +16,7 @@ p=$(cut -d: -f3 /proc/self/cgroup)
 cg="/sys/fs/cgroup$p"
 [[ $(<"$cg/memory.max") == 7516192768 && $(<"$cg/memory.swap.max") == 0 ]]
 
-# -c 16384 -np 2 => 8192 context per slot (identical per-slot window to frozen -np 1 -c 8192!)
+# Two slots sharing 16384 context give 8192 tokens per slot.
 "$BIN/llama-server" -m "$MODEL" --host 127.0.0.1 --port 18080 \
   -c 16384 -t 4 -tb 4 -b 2048 -ub 128 -np 2 -fa off -ctk f16 -ctv f16 --cache-ram 0 \
   > "$OUT_DIR/server_np2.log" 2>&1 &

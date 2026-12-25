@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Incremental 4B multi-slot prefix-affinity benchmark on the exact 5-step mixed sequences.
-
-Does NOT re-run the frozen 'off' (521.59s / 520.96s) or single-slot 'on' (346.67s / 347.15s)
-baselines; only runs the new multi-slot (-np 2) prefix-affinity router arm with identical
-Harbor/Summit prompts, sampling, and verification rules.
-"""
+"""Multi-slot prefix-affinity benchmark on the five-step mixed manual sequences."""
 from __future__ import annotations
 
 import json

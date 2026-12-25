@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Master runner on K1 board:
-#   Step 1 : 4B Q4_0 N-gram speculative decoding A/B (none vs ngram-simple vs ngram-map-k4v)
-#   Step 2a: 4B Q4_0 Multi-Slot (-np 2) prefix-affinity mixed manual sequences (incremental only)
-# Every arm executes inside a fresh cgroup v2 (MemoryMax=7G, MemorySwapMax=0).
+# Run 4B n-gram speculative decoding and multi-slot prefix-affinity benchmarks under 7 GiB cgroup v2.
 set -euo pipefail
 export LC_ALL=C
 

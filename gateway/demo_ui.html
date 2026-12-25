@@ -122,34 +122,34 @@
 </head>
 <body>
   <header>
-    <h1>SpacemiT K1 · Qwen3.5 端侧推理调度网关</h1>
+    <h1>SpacemiT K1 · Qwen3.5 本地推理控制台</h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <span class="badge">RVV 1.0 + IME1 · Q4_0 · ub=128</span>
-      <span class="badge">Multi-Slot Radix 亲和路由</span>
-      <span class="badge">N-gram 零内存投机解码</span>
-      <span class="badge">7 GiB cgroup 硬限</span>
+      <span class="badge">RVV 1.0 + IME1 · embQ4-gdnQ8 · ub=128</span>
+      <span class="badge">多槽前缀亲和路由</span>
+      <span class="badge">N-gram 投机解码</span>
+      <span class="badge">7 GiB cgroup</span>
     </div>
   </header>
 
   <main>
     <div class="kpi-grid">
       <div class="card">
-        <div class="kpi-label">最近一次首字延迟 (TTFT)</div>
+        <div class="kpi-label">首字延迟</div>
         <div class="kpi-value" id="kpi-ttft">--</div>
         <div class="kpi-sub" id="kpi-route">等待请求</div>
       </div>
       <div class="card">
-        <div class="kpi-label">最近一次解码速度 (Decode)</div>
+        <div class="kpi-label">解码速率</div>
         <div class="kpi-value" id="kpi-tps">--</div>
         <div class="kpi-sub" id="kpi-draft">草稿命中: --</div>
       </div>
       <div class="card">
-        <div class="kpi-label">多槽前缀缓存命中率</div>
+        <div class="kpi-label">前缀缓存命中率</div>
         <div class="kpi-value" id="kpi-hit">--</div>
-        <div class="kpi-sub" id="kpi-saved">累计跳过 Prefill: 0 tok</div>
+        <div class="kpi-sub" id="kpi-saved">累计复用: 0 tok</div>
       </div>
       <div class="card">
-        <div class="kpi-label">当前内存占用 (红线 7,168 MiB)</div>
+        <div class="kpi-label">内存占用 · 上限 7168 MiB</div>
         <div class="kpi-value" id="kpi-mem">--</div>
         <div class="bar-wrap"><div class="bar-fill" id="mem-bar"></div></div>
       </div>
@@ -157,50 +157,50 @@
 
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin:0 0 8px">发送结构化边缘请求（自动前置重排 + 多槽路由）</h3>
+        <h3 style="margin:0 0 8px">发送请求</h3>
         <div class="row" style="margin-top:0">
-          <button class="secondary" onclick="loadPreset('harbor')">加载 Harbor 手册</button>
-          <button class="secondary" onclick="loadPreset('summit')">切换 Summit 手册</button>
-          <button class="secondary" onclick="loadPreset('code')">加载代码改写（测 N-gram）</button>
+          <button class="secondary" onclick="loadPreset('harbor')">Harbor 手册</button>
+          <button class="secondary" onclick="loadPreset('summit')">Summit 手册</button>
+          <button class="secondary" onclick="loadPreset('code')">代码改写</button>
         </div>
-        <label>固定手册 / 静态背景（Static Document）</label>
+        <label>固定手册</label>
         <textarea id="doc"></textarea>
-        <label>可变状态字段（Mutable State，自动置于静态手册之后）</label>
+        <label>动态状态</label>
         <input id="state" value="Current intake filter replacement ticket: FILTER28." />
-        <label>当前问题（Question）</label>
+        <label>当前问题</label>
         <input id="question" value="Which ticket should be used for the current intake filter replacement?" />
         <div class="row">
           <label style="margin:0;display:flex;align-items:center;gap:6px">
-            <input type="checkbox" id="opt-cache" checked style="width:auto" /> 开启前缀复用
+            <input type="checkbox" id="opt-cache" checked style="width:auto" /> 前缀复用
           </label>
           <label style="margin:0;display:flex;align-items:center;gap:6px">
-            <input type="checkbox" id="opt-comp" style="width:auto" /> 冷文档轻量压缩
+            <input type="checkbox" id="opt-comp" style="width:auto" /> 冷文档压缩
           </label>
           <input id="max-tok" type="number" value="64" style="width:84px" title="max_tokens" />
-          <button id="btn-send" onclick="sendReq()">发送推理</button>
+          <button id="btn-send" onclick="sendReq()">发送</button>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin:0 0 8px">推理输出与实时遥测</h3>
+        <h3 style="margin:0 0 8px">推理输出</h3>
         <div id="status-line" style="font-size:12px;color:var(--muted)">就绪</div>
-        <pre id="output">点击“发送推理”查看实时响应与遥测对比...</pre>
+        <pre id="output">发送请求后显示模型输出与指标</pre>
       </div>
     </div>
 
     <div class="card">
-      <h3 style="margin:0 0 6px">多槽缓存状态与请求历史</h3>
+      <h3 style="margin:0 0 6px">请求历史</h3>
       <table>
         <thead>
           <tr>
-            <th>#</th>
-            <th>路由决策</th>
-            <th>Slot</th>
+            <th>序号</th>
+            <th>路由结果</th>
+            <th>槽位</th>
             <th>复用 token</th>
             <th>重算 token</th>
-            <th>TTFT (s)</th>
-            <th>Decode (t/s)</th>
-            <th>N-gram 命中</th>
+            <th>首字耗时</th>
+            <th>解码速率</th>
+            <th>草稿命中</th>
           </tr>
         </thead>
         <tbody id="history-body"></tbody>
@@ -247,7 +247,7 @@
         const st = await res.json();
         const r = st.router || {};
         document.getElementById("kpi-hit").textContent = `${((r.hit_rate || 0) * 100).toFixed(1)}%`;
-        document.getElementById("kpi-saved").textContent = `累计跳过 Prefill: ${r.estimated_saved_tokens || 0} tok`;
+        document.getElementById("kpi-saved").textContent = `累计复用: ${r.estimated_saved_tokens || 0} tok`;
         if (st.memory_mb != null) {
           document.getElementById("kpi-mem").textContent = `${st.memory_mb} MiB`;
           const pct = Math.min(100, (st.memory_mb / 7168) * 100);
@@ -261,8 +261,8 @@
             <td>slot ${x.slot_id}</td>
             <td>${x.cache_n}</td>
             <td>${x.prompt_n}</td>
-            <td>${x.ttft_s.toFixed(2)}</td>
-            <td>${x.decode_tps.toFixed(2)}</td>
+            <td>${x.ttft_s.toFixed(2)} s</td>
+            <td>${x.decode_tps.toFixed(2)} t/s</td>
             <td>${x.draft_n ? `${x.draft_n_accepted}/${x.draft_n}` : '-'}</td>
           </tr>`).join("");
       } catch (e) {}
@@ -295,7 +295,7 @@
         const t = data.k1_telemetry || {};
         document.getElementById("output").textContent = data.choices[0].message.content;
         document.getElementById("kpi-ttft").textContent = `${t.ttft_s.toFixed(2)} s`;
-        document.getElementById("kpi-route").textContent = `slot ${t.slot_id} · ${t.route_decision} (复用 ${t.cache_n} / 重算 ${t.prompt_n})`;
+        document.getElementById("kpi-route").textContent = `slot ${t.slot_id} · ${t.route_decision} · 复用 ${t.cache_n} / 重算 ${t.prompt_n}`;
         document.getElementById("kpi-tps").textContent = `${t.decode_tps.toFixed(2)} t/s`;
         document.getElementById("kpi-draft").textContent = t.draft_n ? `草稿命中: ${t.draft_n_accepted}/${t.draft_n}` : "草稿命中: 未触发";
         document.getElementById("status-line").textContent = `完成 · 总耗时 ${t.total_s.toFixed(2)}s · finish=${t.finish_reason}`;
