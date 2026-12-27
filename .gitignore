@@ -18,6 +18,7 @@ __pycache__/
 
 # Runtime logs & temporary outputs
 /logs/
+/release_packages/
 *.tmp
 
 # Secrets & SSH keys & local board connection config

@@ -131,7 +131,7 @@ python3 scripts/test/run_testset.py --base-url http://127.0.0.1:8080 \
 | 模型量化产物台账 | [results/summary/量化产物台账.md](results/summary/量化产物台账.md) |
 | 优化方案与技术选型 | [docs/优化方案与技术选型.md](docs/优化方案与技术选型.md) |
 | 答辩讲稿与评委问答 | [docs/答辩讲稿与评委问答.md](docs/答辩讲稿与评委问答.md) |
-| 性能测试报告 PDF | [docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf](docs/K1_Qwen3.5-2B_4B_性能测试报告_决赛版.pdf) |
+| 性能测试报告 PDF | [docs/K1_Qwen3.5-2B_4B_性能测试报告.pdf](docs/K1_Qwen3.5-2B_4B_性能测试报告.pdf) |
 | 模型转换与部署说明 PDF | [docs/模型转换与部署说明.pdf](docs/模型转换与部署说明.pdf) |
 | 调度网关说明 | [gateway/README.md](gateway/README.md) |
 | 统一部署配置 | [configs/final_deploy.env](configs/final_deploy.env) |
