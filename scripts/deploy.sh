@@ -735,12 +735,18 @@ main() {
         local inner_cmd
         inner_cmd=$(cat <<INNER
 set -euo pipefail
+cd "$ROOT"
 export PYTHONPATH="$ROOT\${PYTHONPATH:+:\$PYTHONPATH}"
+${LD_LIBRARY_PATH:+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH"}
 $(printf '%q ' "${gw_srv_cmd[@]}") >"$SERVER_LOG" 2>&1 &
 srv_pid=\$!
 trap 'kill "\$srv_pid" 2>/dev/null || true; wait "\$srv_pid" 2>/dev/null || true' EXIT INT TERM
 for _ in \$(seq 1 90); do
-    kill -0 "\$srv_pid"
+    if ! kill -0 "\$srv_pid" 2>/dev/null; then
+        echo "ERROR: llama-server 提前退出，日志如下：" >&2
+        tail -n 20 "$SERVER_LOG" >&2 || true
+        exit 1
+    fi
     if "$PYTHON" -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:$BACKEND_PORT/health', timeout=2)" >/dev/null 2>&1; then
         break
     fi
@@ -751,7 +757,7 @@ INNER
 )
         if [ "$MEMCAP" != off ] && [ -n "$MEMCAP" ] && command -v systemd-run >/dev/null 2>&1; then
             SUCCESS=1
-            exec systemd-run --user --wait --pipe -p "MemoryMax=$MEMCAP" -p MemorySwapMax=0 bash -lc "$inner_cmd"
+            exec systemd-run --user --wait --pipe --working-directory="$ROOT" -p "MemoryMax=$MEMCAP" -p MemorySwapMax=0 bash -lc "$inner_cmd"
         else
             SUCCESS=1
             exec bash -lc "$inner_cmd"
