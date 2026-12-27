@@ -268,6 +268,10 @@ def make_handler(engine: K1GatewayEngine):
     return Handler
 
 
+class _ReusableHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="K1 inference scheduling gateway")
     ap.add_argument("--host", default="127.0.0.1")
@@ -286,7 +290,7 @@ def main(argv: list[str] | None = None) -> int:
         enable_cold_compression=args.compress_cold,
         auto_continue_max_rounds=args.auto_continue,
     )
-    httpd = ThreadingHTTPServer((args.host, args.port), make_handler(engine))
+    httpd = _ReusableHTTPServer((args.host, args.port), make_handler(engine))
     print(f"K1 Gateway listening on http://{args.host}:{args.port} -> {args.backend} slots={args.slots}", flush=True)
     try:
         httpd.serve_forever()

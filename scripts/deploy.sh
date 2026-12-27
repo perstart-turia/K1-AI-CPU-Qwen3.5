@@ -732,6 +732,9 @@ main() {
             return 0
         fi
         log "启动 gateway 模式：模型 $MODEL_PATH，端口 $PORT，槽位 $SLOTS，内存上限 $MEMCAP"
+        if [ "${QUIET:-0}" = 1 ]; then
+            printf '[k1-gateway] 正在加载模型 %s，内存上限 %s，双缓存槽 %s...\n' "$(basename "$MODEL_PATH")" "$MEMCAP" "$SLOTS"
+        fi
         local inner_cmd
         inner_cmd=$(cat <<INNER
 set -euo pipefail
@@ -748,6 +751,7 @@ for _ in \$(seq 1 90); do
         exit 1
     fi
     if "$PYTHON" -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:$BACKEND_PORT/health', timeout=2)" >/dev/null 2>&1; then
+        echo "[k1-gateway] 后端推理引擎就绪，正在启动调度网关..."
         break
     fi
     sleep 2
@@ -756,8 +760,13 @@ exec $(printf '%q ' "${gw_cmd[@]}")
 INNER
 )
         if [ "$MEMCAP" != off ] && [ -n "$MEMCAP" ] && command -v systemd-run >/dev/null 2>&1; then
+            local unit="k1-gateway-${PORT}.service"
+            systemctl --user stop "$unit" >/dev/null 2>&1 || true
+            systemctl --user reset-failed "$unit" >/dev/null 2>&1 || true
+            local -a sd_flags=(--user --wait --pipe --unit="$unit" --working-directory="$ROOT" -p "MemoryMax=$MEMCAP" -p MemorySwapMax=0)
+            if [ "${QUIET:-0}" = 1 ]; then sd_flags+=(--quiet); fi
             SUCCESS=1
-            exec systemd-run --user --wait --pipe --working-directory="$ROOT" -p "MemoryMax=$MEMCAP" -p MemorySwapMax=0 bash -lc "$inner_cmd"
+            exec systemd-run "${sd_flags[@]}" bash -lc "$inner_cmd"
         else
             SUCCESS=1
             exec bash -lc "$inner_cmd"
