@@ -111,6 +111,7 @@ python3 scripts/test/run_testset.py --base-url http://127.0.0.1:8080 \
 
 ```text
 .
+├── 赛题要求.md
 ├── configs/            对照配置与统一部署参数 final_deploy.env
 ├── docs/               正式测试报告 PDF、部署说明 PDF 与技术选型文档
 ├── gateway/            K1 推理调度网关、网页控制台与单元测试
@@ -125,6 +126,7 @@ python3 scripts/test/run_testset.py --base-url http://127.0.0.1:8080 \
 
 | 内容 | 路径 |
 |---|---|
+| 赛题要求 | [赛题要求.md](赛题要求.md) |
 | 全阶段实验结果总表 | [results/summary/final_summary.md](results/summary/final_summary.md) |
 | 模型量化产物台账 | [results/summary/量化产物台账.md](results/summary/量化产物台账.md) |
 | 优化方案与技术选型 | [docs/优化方案与技术选型.md](docs/优化方案与技术选型.md) |

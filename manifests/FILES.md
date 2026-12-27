@@ -1,15 +1,15 @@
 # 提交仓库文件索引
 
-全仓库共跟踪 312 个文件（不含大型模型权重、本地隧道密钥与运行缓存）。
+全仓库共跟踪 313 个文件（不含大型模型权重、本地隧道密钥与运行缓存）。
 
 | 文件路径 | 字节数 | 类别 |
 |---|---:|---|
 | .gitignore | 470 | 仓库根目录 |
-| README.md | 7840 | 仓库根目录 |
+| README.md | 7920 | 仓库根目录 |
 | configs/cmp1_q4km_imatrix_vs_q4_0.md | 5573 | 配置与对照说明 |
 | configs/cmp2_q4_0_ub512_vs_ub128.md | 5111 | 配置与对照说明 |
 | configs/final_deploy.env | 1266 | 配置与对照说明 |
-| docs/K1_Qwen3.5-2B_4B_性能测试报告.pdf | 815063 | 正式文档 |
+| docs/K1_Qwen3.5-2B_4B_性能测试报告.pdf | 815061 | 正式文档 |
 | docs/README.md | 2006 | 正式文档 |
 | docs/figs/fig2_design_space.pdf | 35857 | 报告矢量配图 |
 | docs/figs/fig3_throughput.pdf | 27046 | 报告矢量配图 |
@@ -25,7 +25,7 @@
 | docs/figs/fig_opt_hierarchy.pdf | 87367 | 报告矢量配图 |
 | docs/figs/fig_stage_progression.pdf | 43003 | 报告矢量配图 |
 | docs/优化方案与技术选型.md | 5544 | 正式文档 |
-| docs/模型转换与部署说明.pdf | 175753 | 正式文档 |
+| docs/模型转换与部署说明.pdf | 175751 | 正式文档 |
 | gateway/README.md | 1467 | 调度网关源码 |
 | gateway/__init__.py | 52 | 调度网关源码 |
 | gateway/demo_ui.html | 12912 | 调度网关源码 |
@@ -33,8 +33,8 @@
 | gateway/radix_router.py | 4238 | 调度网关源码 |
 | gateway/server.py | 12777 | 调度网关源码 |
 | gateway/test_gateway.py | 3606 | 调度网关源码 |
-| manifests/FILES.md | 27418 | 文件索引与校验 |
-| manifests/SHA256SUMS | 37220 | 文件索引与校验 |
+| manifests/FILES.md | 27309 | 文件索引与校验 |
+| manifests/SHA256SUMS | 37034 | 文件索引与校验 |
 | patches/0000-profiling-instrumentation.patch | 6379 | 引擎分析补丁 |
 | patches/0001-redundant-activation-pack.patch | 4667 | 引擎分析补丁 |
 | patches/0001a-fix-cache-key.patch | 2993 | 引擎分析补丁 |
@@ -316,3 +316,4 @@
 | test_data/tests/phase1_L.txt | 48128 | 评测数据集 |
 | test_data/tests/phase1_M.txt | 19328 | 评测数据集 |
 | test_data/tests/quality_cases.jsonl | 18165 | 评测数据集 |
+| 赛题要求.md | 6193 | 仓库根目录 |
