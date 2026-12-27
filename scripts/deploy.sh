@@ -51,6 +51,7 @@ REUSE=0
 RESTART=0
 DRY_RUN=0
 NO_SMOKE=0
+QUIET=0
 
 LOG_FILE=""
 NAME=""
@@ -71,12 +72,14 @@ BASE_URL=""
 log() {
     local msg
     msg=$(printf '[%s] %s' "$(date '+%F %T')" "$*")
-    printf '%s\n' "$msg"
+    if [ "${QUIET:-0}" = 0 ]; then
+        printf '%s\n' "$msg"
+    fi
     if [ -n "$LOG_FILE" ] && [ -w "$LOG_FILE" ]; then
         printf '%s\n' "$msg" >>"$LOG_FILE"
     fi
 }
-die() { log "ERROR: $*" >&2; exit 1; }
+die() { QUIET=0; log "ERROR: $*" >&2; exit 1; }
 human_size() {
     awk -v b="${1:-0}" 'BEGIN{ split("B KiB MiB GiB TiB", u, " "); i=1; while (b >= 1024 && i < 5) { b /= 1024; i++ } printf "%.2f %s", b, u[i] }'
 }
@@ -179,6 +182,7 @@ while [ $# -gt 0 ]; do
         --restart) RESTART=1; shift ;;
         --no-smoke) NO_SMOKE=1; shift ;;
         --dry-run) DRY_RUN=1; shift ;;
+        -q | --quiet) QUIET=1; shift ;;
         -h | --help) usage; exit 0 ;;
         *) die "未知参数：$1，使用 --help 查看说明" ;;
     esac
