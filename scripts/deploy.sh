@@ -618,18 +618,23 @@ smoke_cli() {
     case "$help_txt" in
         *-no-cnv*) flags+=(-no-cnv) ;;
     esac
-    local -a cmd=("$CLI_BIN" -m "$MODEL_PATH" -c "$CTX" -t "$THREADS" -n "$MAX_TOKENS" -p "$PROMPT")
+    local fa_arg=off
+    if [ "$FA" != 0 ]; then fa_arg=on; fi
+    local chat_prompt
+    chat_prompt=$(printf '<|im_start|>user\n%s<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' "$PROMPT")
+    local -a cmd=("$CLI_BIN" -m "$MODEL_PATH" -c "$CTX" -t "$THREADS" -b "$BATCH" -ub "$UBATCH" -fa "$fa_arg" -n "$MAX_TOKENS" --no-display-prompt -p "$chat_prompt")
     if [ "${#flags[@]}" -gt 0 ]; then
         cmd+=("${flags[@]}")
     fi
     cmd+=(--temp 0)
-    log "[cli] 执行 $bin_name，额外参数：${flags[*]:-无}，输出写 $out"
+    log "[cli] 执行 $bin_name，输出同步保存至 $out"
     local rc=0
     if command -v timeout >/dev/null 2>&1; then
-        timeout 600 "${cmd[@]}" >"$out" 2>&1 || rc=$?
+        timeout --foreground 600 "${cmd[@]}" </dev/null 2>>"$LOG_FILE" | tee "$out" || rc=${PIPESTATUS[0]}
     else
-        "${cmd[@]}" >"$out" 2>&1 || rc=$?
+        "${cmd[@]}" </dev/null 2>>"$LOG_FILE" | tee "$out" || rc=${PIPESTATUS[0]}
     fi
+    printf '\n'
 
     if [ "$rc" -eq 124 ]; then
         log "冒烟超时 600s，请优先使用 llama-completion 避免 llama-cli 交互阻塞"
