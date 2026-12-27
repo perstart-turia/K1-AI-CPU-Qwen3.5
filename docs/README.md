@@ -1,6 +1,6 @@
 # docs 目录说明
 
-本目录存放正式性能测试报告、模型转换与部署说明、技术选型文档、答辩材料及矢量配图。原始实验数据索引位于 [../results/README.md](../results/README.md)，全阶段实验汇总位于 [../results/summary/final_summary.md](../results/summary/final_summary.md)，统一部署配置位于 [../configs/final_deploy.env](../configs/final_deploy.env)。
+本目录存放正式性能测试报告、模型转换与部署说明、技术选型文档及矢量配图。原始实验数据索引位于 [../results/README.md](../results/README.md)，全阶段实验汇总位于 [../results/summary/final_summary.md](../results/summary/final_summary.md)，统一部署配置位于 [../configs/final_deploy.env](../configs/final_deploy.env)。
 
 ## 文档列表
 
@@ -9,7 +9,6 @@
 | `K1_Qwen3.5-2B_4B_性能测试报告.pdf` | 性能测试与优化报告，按赛题六大评审指标分章汇总基线、瓶颈分析与实测结果 |
 | `模型转换与部署说明.pdf` | 官方模型下载、转换、混合量化、统一部署与复现操作手册 |
 | [优化方案与技术选型.md](优化方案与技术选型.md) | K1 硬件瓶颈分析、全阶段优化方案设计、参考论文与真机否决路线汇总 |
-| [答辩讲稿与评委问答.md](答辩讲稿与评委问答.md) | 5 分钟答辩陈述稿与 8 个高频评委问题应答要点 |
 | `figs/` | 报告配图 PDF 矢量文件 |
 
 ## 报告配图索引
